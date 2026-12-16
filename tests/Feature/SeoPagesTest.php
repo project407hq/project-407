@@ -230,7 +230,7 @@ it('keeps service-specific inquiry links and a clean contact canonical', functio
     ['services.fractional-cto', 'advisory'],
 ]);
 
-it('features the studio on the homepage and Remi on the native app page', function () {
+it('features the studio on the homepage and an offline sign-off on the native app page', function () {
     $home = $this->get(route('home'))->assertOk();
     preg_match('/<section class="ember-hero">(.*?)<\/section>/s', $home->getContent(), $hero);
 
@@ -240,8 +240,10 @@ it('features the studio on the homepage and Remi on the native app page', functi
 
     $this->get(route('services.native-mobile-apps'))
         ->assertOk()
-        ->assertSee('data-product-scene="remi"', false)
-        ->assertSeeText('Explore Remi');
+        ->assertSee('data-page-scene="field-signoff"', false)
+        ->assertSeeText('Saved offline')
+        ->assertSeeText('Synced to office')
+        ->assertSee(route('products.remi'));
 });
 
 it('shows Remi as the featured example after the homepage services', function () {
@@ -250,25 +252,50 @@ it('shows Remi as the featured example after the homepage services', function ()
         ->assertSeeInOrder([
             'What can we build together?',
             'Show me where work gets stuck. We’ll decide what’s worth building, and I’ll handle the development.',
-            'data-product-scene="remi"',
-            'Contact saved',
+            'data-page-scene="breakfast"',
+            'Met at breakfast',
             route('products.remi').'#the-build',
             route('products.saydee'),
         ], false)
         ->assertDontSee('data-product-scene="saydee"', false);
 });
 
-it('shows replayable product stories without device captions', function (string $product) {
-    foreach (['products.index', 'products.'.$product] as $page) {
-        $this->get(route($page))
-            ->assertOk()
-            ->assertSee('data-product-scene="'.$product.'"', false)
-            ->assertSee('aria-label="Replay the '.ucfirst($product).' animation"', false)
-            ->assertDontSeeText('SAMPLE DATA')
-            ->assertDontSeeText('PUBLIC CARD ON DESKTOP')
-            ->assertDontSeeText('DESKTOP WEB PREVIEW');
-    }
+it('reserves each product animation for its own page', function (string $product) {
+    $page = $this->get(route('products.'.$product))
+        ->assertOk()
+        ->assertSee('data-product-scene="'.$product.'"', false)
+        ->assertSee('aria-label="Replay the '.ucfirst($product).' animation"', false)
+        ->assertDontSeeText('SAMPLE DATA')
+        ->assertDontSeeText('PUBLIC CARD ON DESKTOP')
+        ->assertDontSeeText('DESKTOP WEB PREVIEW');
+
+    expect(substr_count($page->getContent(), 'data-product-scene='))->toBe(1);
+
+    $this->get(route('products.index'))
+        ->assertOk()
+        ->assertSee('data-cover="'.$product.'"', false)
+        ->assertSee(route('products.'.$product).'#'.$product.'-demo', false);
 })->with(['remi', 'maeve', 'saydee', 'daysie']);
+
+it('uses dedicated artwork outside the product detail pages', function (string $routeName, string $artwork) {
+    $this->get(route($routeName))
+        ->assertOk()
+        ->assertDontSee('data-product-scene=', false)
+        ->assertSee($artwork, false);
+})->with([
+    ['home', 'data-page-scene="breakfast"'],
+    ['services', 'data-page-scene="service-call"'],
+    ['services.native-mobile-apps', 'data-page-scene="field-signoff"'],
+    ['services.custom-software', 'data-art="custom-software"'],
+    ['services.ai-app-help', 'data-art="ai-app-help"'],
+    ['services.automation-integrations', 'data-art="automation-integrations"'],
+    ['services.fractional-cto', 'data-art="fractional-cto"'],
+    ['products.index', 'data-art="products"'],
+    ['approach', 'data-art="approach"'],
+    ['about', 'data-art="about"'],
+    ['contact', 'data-art="contact"'],
+    ['privacy', 'data-art="privacy"'],
+]);
 
 it('keeps the homepage sales proof and service discovery links', function () {
     $this->get(route('home'))

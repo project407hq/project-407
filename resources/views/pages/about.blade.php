@@ -1,6 +1,8 @@
 <x-layout title="Kevin Whelan, Engineer & Technology Leader | Project 407" description="Meet Kevin Whelan, the engineer behind Project 407. Custom software and fractional CTO leadership built on practical experience, AI fluency, and human accountability.">
     <div class="studio-page">
-        <section class="studio-intro"><div class="studio-intro__line"><span>ABOUT / PROJECT 407</span><span>TECHNOLOGY + HANDS-ON ENGINEERING</span></div><h1>Technical direction.<br>Practical <em>delivery.</em></h1><div class="studio-intro__foot"><a href="#story">READ THE STORY ↓</a><p>I’m Kevin Whelan, the engineer behind Project 407. I build custom software and offer fractional CTO support from Dunstable, Massachusetts, working with businesses across MA, NH, and remotely. You work directly with me on the decisions and the delivery.</p></div></section>
+        <section class="studio-intro"><div class="studio-intro__line"><span>ABOUT / PROJECT 407</span><span>TECHNOLOGY + HANDS-ON ENGINEERING</span></div><h1>Technical direction.<br>Practical <em>delivery.</em></h1>
+            <x-studio-art subject="about" />
+            <div class="studio-intro__foot"><a href="#story">READ THE STORY ↓</a><p>I’m Kevin Whelan, the engineer behind Project 407. I build custom software and offer fractional CTO support from Dunstable, Massachusetts, working with businesses across MA, NH, and remotely. You work directly with me on the decisions and the delivery.</p></div></section>
         <section class="studio-section studio-founder-proof">
             <div class="studio-founder-proof__photo">
                 <img src="{{ asset('images/marketing/kevin-whelan-portrait-v2.webp') }}" alt="Kevin Whelan, founder of Project 407" width="1122" height="1402" loading="lazy" decoding="async">

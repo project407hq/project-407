@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './product-scenes.css';
+@import './page-art.css';
 
 @source '../views/**/*.blade.php';
 @source '../../app/Livewire/**/*.php';
@@ -1206,7 +1207,6 @@ body:has(.ember-home) { background: #1b1b1a; }
 .ember-hero__summary a { display:inline-flex; min-height:2.75rem; align-items:center; gap:.75rem; font-weight:600; text-decoration:none; }
 .ember-hero__summary a:first-child { gap:2rem; padding:.95rem 1.5rem; border-radius:2rem; background:#ff4b51; color:var(--color-ink); font-weight:700; }
 .ember-hero__summary a:last-child { border-bottom:1px solid #787773; }
-.mobile-showcase { display:grid; justify-items:center; gap:1.5rem; width:100%; max-width:38rem; justify-self:center; }
 .ember-hero__orbit {
     position:relative;
     display:grid;
@@ -1237,9 +1237,6 @@ body:has(.ember-home) { background: #1b1b1a; }
     color: rgba(243,241,236,.095);
     -webkit-text-stroke: 1px #ff5158a6;
 }
-.mobile-showcase > a { text-decoration:none; position:relative; font-size:.78rem; font-weight:600; letter-spacing:.07em; }
-.mobile-showcase > a:hover { text-decoration:underline; text-underline-offset:.3em; }
-.mobile-showcase > a span { margin-left:.6rem; color:#ff575e; }
 
 .ember-work { background: #f3f1ec; color: #1b1b1a; padding: 8rem 3.5rem; }
 .ember-work > header { display: flex; align-items: end; justify-content: space-between; gap: 3rem; margin-bottom: 5rem; }

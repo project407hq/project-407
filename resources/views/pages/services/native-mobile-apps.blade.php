@@ -13,13 +13,10 @@
         <x-project-hero inquiry-service="mobile">
             <p>Native mobile app development</p>
             <h1>Native apps for<br><em>iOS &amp; Android.</em></h1>
-            <p>I’m Kevin Whelan. I build mobile apps for the moments your customers or crews reach for their phones, from sharing a contact to signing off on a job.</p>
+            <p>I’m Kevin Whelan. I build mobile apps for the moments your customers or crews reach for their phones, from taking photos on site to signing off on a job without a signal.</p>
 
             <x-slot:visual>
-                <div class="mobile-showcase">
-                    <x-product-visual product="remi" :linked="true" />
-                    <a href="{{ route('products.remi') }}">Explore Remi · Waitlist open <span aria-hidden="true">↗</span></a>
-                </div>
+                <x-field-signoff />
             </x-slot:visual>
         </x-project-hero>
 

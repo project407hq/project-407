@@ -3,6 +3,7 @@
         <section class="studio-intro">
             <div class="studio-intro__line"><span>PRODUCTS / PROJECT 407</span><span>INDEPENDENTLY BUILT BY KEVIN</span></div>
             <h1>Ideas put<br>to <em>work.</em></h1>
+            <x-studio-art subject="products" />
             <div class="studio-intro__foot"><a href="#products">EXPLORE THE PRODUCTS ↓</a><p>These are my own products, each helping with a different part of everyday work. Explore how they keep customer requests moving, lighten email and calendar coordination, prepare invoice reminders, and help people stay connected.</p></div>
         </section>
         <x-product-showcase />

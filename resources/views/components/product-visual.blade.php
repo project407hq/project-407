@@ -1,4 +1,4 @@
-@props(['product', 'linked' => false])
+@props(['product'])
 
 @php
     $name = ucfirst($product);
@@ -114,10 +114,5 @@
         </div>
     </div>
 
-    @if ($linked)
-        <a class="studio-product__visual-link" href="{{ route('products.'.$product) }}" aria-label="Explore the {{ $name }} project"></a>
-    @endif
-    <button type="button" class="scene-replay" aria-label="Replay the {{ $name }} animation" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 .7 6"/></svg>
-    </button>
+    <x-scene-replay :name="$name" />
 </figure>

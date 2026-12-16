@@ -1,0 +1,77 @@
+.page-art {
+    container-type: inline-size;
+    position: relative;
+    margin: 0;
+    width: 100%;
+    scroll-margin-top: 8rem;
+}
+.page-art > svg, .product-cover svg { display: block; width: 100%; height: auto; }
+.page-art:not(.field-art), .product-cover { border-radius: clamp(1rem, 2vw, 2rem); overflow: hidden; }
+.field-art { max-width: min(40rem, 78svh); justify-self: center; }
+.field-ink { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .scene-playing .field-ink { animation: draw-line 1.25s ease-in-out .25s backwards; }
+    .scene-playing .field-underline { animation: draw-line .32s ease-out 1.53s backwards; }
+    .scene-playing .field-saved { animation: sync-office .2s ease 1.85s backwards; }
+    .scene-playing .field-signal { animation: signal-connect .85s ease-out 2.85s backwards; }
+    .scene-playing .field-online { animation: sync-office .4s ease 3.7s backwards; }
+    .scene-waiting :is(.field-ink, .field-saved, .field-online, .field-signal) { opacity: 0; }
+}
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes signal-connect {
+    from { opacity: 0; translate: 0 30px; }
+    70% { translate: 0 -6px; }
+}
+@keyframes sync-office { from { opacity: 0; } }
+
+.cafe-mark { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .scene-playing .cafe-card { animation: deal-card .85s cubic-bezier(.2,.8,.25,1) backwards; }
+    .scene-playing .cafe-note { animation: note-down .85s cubic-bezier(.2,.8,.25,1) .85s backwards; }
+    .scene-playing .cafe-mark { animation: draw-line .9s ease-in-out 2s backwards; }
+    .scene-playing .call-approved { animation: note-down .6s ease-out .25s backwards; }
+    .scene-playing .call-van { animation: drive-up 2.45s cubic-bezier(.35,.05,.2,1) 1.15s backwards; }
+    .scene-waiting :is(.cafe-card,.cafe-note,.call-approved,.call-van) { opacity: 0; }
+}
+@keyframes deal-card { from { transform: translate(-380px,-120px) rotate(-18deg); } }
+@keyframes note-down { from { opacity:0; transform: translateY(-26px); } }
+@keyframes drive-up {
+    from { transform: translateX(-400px); }
+    80% { transform: translateX(4px); }
+    90% { transform: translateY(2px); }
+}
+
+.product-cover { display: block; position: relative; }
+.product-cover:focus-visible { outline: 3px solid #131625; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+    .cover-subject { transform-origin: center; transition: transform .55s cubic-bezier(.2,.85,.3,1); }
+    [data-cover="saydee"]:is(:hover,:focus-visible) .cover-subject { transform: rotate(12deg); }
+    [data-cover="daysie"]:is(:hover,:focus-visible) .cover-subject { transform: translateY(-18px); }
+    [data-cover="maeve"]:is(:hover,:focus-visible) .cover-subject { transform: translate(35px,-17px); }
+    [data-cover="remi"]:is(:hover,:focus-visible) .cover-subject { transform: scaleX(.93); }
+}
+
+/* Individual illustrations share the studio's type and ink colors. */
+.studio-intro:has(> .studio-art) {
+    grid-template-columns: minmax(0, 1fr) 32%;
+    align-items: center;
+    column-gap: 3vw;
+}
+.studio-intro:has(> .studio-art) :is(.studio-intro__line, .studio-intro__foot) { grid-column: 1 / -1; }
+.studio-intro:has(> .studio-art)::before, .studio-intro:has(> .studio-art)::after,
+.studio-intro:has(> .studio-art) h1::after { content: none; }
+.studio-intro:has(> .studio-art) h1 {
+    max-width: none;
+    font-size: clamp(2.75rem, 7vw, 7.5rem);
+    text-wrap: balance;
+}
+.service-page .studio-intro:has(> .studio-art) h1 { font-size: clamp(2.6rem, 5.9vw, 6.25rem); }
+.studio-art { display: block; width: 100%; max-width: 27rem; margin-top: 3rem; justify-self: center; }
+.studio-art[data-art="contact"] { max-width: 15rem; }
+@media (max-width: 650px) {
+    .studio-intro:has(> .studio-art) { grid-template-columns: minmax(0, 1fr) 25%; }
+    .studio-intro:has(> .studio-art) .studio-intro__line { grid-column: 1; border-bottom: 0; padding-bottom: 0; gap: .5rem; }
+    .studio-intro:has(> .studio-art) h1 { grid-column: 1/-1; font-size: clamp(2.2rem, 10vw, 4rem); margin-top: 2rem; }
+    .studio-intro > .studio-art { grid-column: 2; grid-row: 1; margin: 0; }
+    .studio-art[data-art="contact"] { margin-top: 1.25rem; width: 7rem; justify-self: start; }
+}

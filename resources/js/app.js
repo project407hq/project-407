@@ -24,7 +24,7 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
         '.studio-list > li',
         '.service-page-grid > *',
         '.project-start__options > *',
-        '.featured-build__body > :not(.studio-product-visual)',
+        '.featured-build__body > :not([data-page-scene])',
         '.featured-build__steps > li',
         '.featured-build__decision > *',
         '.featured-build__actions, .featured-build__other',
@@ -130,9 +130,9 @@ if (window.matchMedia('(pointer: fine)').matches) {
     });
 }
 
-const productScenes = document.querySelectorAll('[data-product-scene]');
+const scenes = document.querySelectorAll('[data-product-scene], [data-page-scene]');
 
-if (productScenes.length && 'IntersectionObserver' in window) {
+if (scenes.length && 'IntersectionObserver' in window) {
     const playScene = (scene) => {
         if (reducedMotion.matches) {
             return;
@@ -160,7 +160,7 @@ if (productScenes.length && 'IntersectionObserver' in window) {
     const updateScenes = () => {
         sceneObserver.disconnect();
 
-        for (const scene of productScenes) {
+        for (const scene of scenes) {
             scene.classList.remove('scene-playing');
             scene.classList.toggle('scene-waiting', ! reducedMotion.matches);
             scene.querySelector('.scene-replay').hidden = reducedMotion.matches;
@@ -171,7 +171,7 @@ if (productScenes.length && 'IntersectionObserver' in window) {
         }
     };
 
-    for (const scene of productScenes) {
+    for (const scene of scenes) {
         scene.querySelector('.scene-replay').addEventListener('click', () => {
             sceneObserver.unobserve(scene);
             playScene(scene);

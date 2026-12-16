@@ -1,4 +1,5 @@
 <x-service-page
+    artwork="ai-app-help"
     inquiry-service="support"
     title="Help With AI-Built Apps & Vibe Coding | Project 407"
     description="Get help with an app you built with AI. Kevin Whelan offers technical guidance, code review, focused fixes, and launch support while you keep building."

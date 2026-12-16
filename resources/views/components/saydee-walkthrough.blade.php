@@ -1,14 +1,9 @@
-@props(['showVisual' => true])
-
 <section id="saydee-walkthrough" class="studio-products featured-build" aria-labelledby="saydee-walkthrough-heading">
     <header class="studio-products__intro">
         <div><p class="studio-kicker">BUILT BY PROJECT 407</p><h2 id="saydee-walkthrough-heading">From request to job with Saydee.</h2><span class="studio-product__status">Available on web</span></div>
         <p>I built Saydee for service businesses. A customer’s text, screenshot, or voice note becomes a request the owner can check, quote, and turn into a job.</p>
     </header>
-    <div @class(['featured-build__body', 'featured-build__body--text' => ! $showVisual])>
-        @if ($showVisual)
-            <x-product-visual product="saydee" />
-        @endif
+    <div class="featured-build__body--text">
         <ol class="featured-build__steps">
             <li><span>01</span><div><h3>Prepare and review the request</h3><p>A voice note, pasted message, or screenshot can supply the starting details. The owner checks what Saydee prepares before saving.</p></div></li>
             <li><span>02</span><div><h3>Keep the quote connected</h3><p>Customer and request context stays connected as the owner prepares a quote. Preparing, approving, and sending are separate actions.</p></div></li>
@@ -21,9 +16,6 @@
     </div>
     <div class="featured-build__actions">
         <a href="{{ route('contact') }}#inquiry">DISCUSS YOUR PROJECT <span aria-hidden="true">↗</span></a>
-        @if ($showVisual)
-            <a href="{{ route('products.saydee') }}#saydee-walkthrough">SEE HOW I BUILT SAYDEE <span aria-hidden="true">↗</span></a>
-        @endif
     </div>
     <p class="featured-build__demo"><a href="https://getsaydee.com">Visit Saydee to try its sample demo ↗</a>. Demo AI, email, and accounting actions are simulated or disabled.</p>
 </section>

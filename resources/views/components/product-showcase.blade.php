@@ -9,7 +9,7 @@
 
     <div class="studio-products__grid">
         <article class="studio-product">
-            <x-product-visual product="saydee" :linked="true" />
+            <x-product-cover product="saydee" />
             <div class="studio-product__meta"><span>01 / CUSTOMER FOLLOW-THROUGH</span><span class="studio-product__status">Available on web</span></div>
             <h3>Saydee</h3>
             <p>Capture a request, review the details, and keep the next step moving. Add quotes and connected jobs when the work needs them.</p>
@@ -18,7 +18,7 @@
         </article>
 
         <article class="studio-product">
-            <x-product-visual product="daysie" :linked="true" />
+            <x-product-cover product="daysie" />
             <div class="studio-product__meta"><span>02 / EMAIL &amp; CALENDAR</span><span class="studio-product__status">In development</span></div>
             <h3>Daysie</h3>
             <p>A little less to think about. Bring your Google and Outlook inboxes and calendars together, with help for the replies, meetings, and follow-ups that need you.</p>
@@ -27,7 +27,7 @@
         </article>
 
         <article class="studio-product">
-            <x-product-visual product="maeve" :linked="true" />
+            <x-product-cover product="maeve" />
             <div class="studio-product__meta"><span>03 / INVOICE FOLLOW-UP</span><span class="studio-product__status">Early access</span></div>
             <h3>Maeve</h3>
             <p>Start with an overdue invoice, review a prepared reminder, and keep replies, payment promises, and recorded payments together.</p>
@@ -36,7 +36,7 @@
         </article>
 
         <article class="studio-product">
-            <x-product-visual product="remi" :linked="true" />
+            <x-product-cover product="remi" />
             <div class="studio-product__meta"><span>04 / PEOPLE &amp; CONNECTIONS</span><span class="studio-product__status">Waitlist open</span></div>
             <h3>Remi</h3>
             <p>Meet someone once. Find them when it matters. Keep a current card, private memories, and a path to introductions that both people approve.</p>

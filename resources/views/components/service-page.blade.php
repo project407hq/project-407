@@ -1,4 +1,4 @@
-@props(['title', 'description', 'eyebrow', 'headline', 'accent', 'intro', 'problems', 'deliverables', 'outcomes', 'engagements' => [], 'stages' => [], 'relatedLinks' => [], 'faqs' => [], 'inquiryService' => 'software', 'fitHeading' => 'Is this the right fit?'])
+@props(['title', 'description', 'eyebrow', 'headline', 'accent', 'intro', 'problems', 'deliverables', 'outcomes', 'engagements' => [], 'stages' => [], 'relatedLinks' => [], 'faqs' => [], 'inquiryService' => 'software', 'artwork' => null, 'fitHeading' => 'Is this the right fit?'])
 
 <x-layout
     :title="$title"
@@ -11,6 +11,9 @@
         <section class="studio-intro">
             <div class="studio-intro__line"><span>{{ $eyebrow }}</span><span>PROJECT 407 · MA · NH · REMOTE</span></div>
             <h1>{{ $headline }} <em>{{ $accent }}</em></h1>
+            @if ($artwork)
+                <x-studio-art :subject="$artwork" />
+            @endif
             <div class="studio-intro__foot">
                 @isset($introAction)
                     {{ $introAction }}

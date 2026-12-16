@@ -3,6 +3,7 @@
         <section class="studio-intro">
             <div class="studio-intro__line"><span>WEB · MOBILE · AUTOMATION</span><span>WORK DIRECTLY WITH KEVIN</span></div>
             <h1>What can I<br><em>build for you?</em></h1>
+            <x-studio-art subject="services" />
             <div class="studio-intro__foot"><a href="#project-paths">FIND YOUR STARTING POINT ↓</a><p>From a customer portal to a native mobile app, I’ll help you choose what’s worth building and what your existing tools can already handle.</p></div>
         </section>
 
@@ -26,7 +27,7 @@
 
         <section class="studio-section studio-section--dark">
             <div class="featured-build__body">
-                <x-product-visual product="saydee" :linked="true" />
+                <x-service-call />
                 <div>
                     <p class="studio-kicker">BUILT BY PROJECT 407 / SAYDEE</p>
                     <h2 class="studio-heading">From a voice note to a job.</h2>

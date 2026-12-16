@@ -16,6 +16,6 @@
     product-url="https://getsaydee.com"
 >
     <x-slot:walkthrough>
-        <x-saydee-walkthrough :show-visual="false" />
+        <x-saydee-walkthrough />
     </x-slot:walkthrough>
 </x-product-story>

@@ -8,7 +8,7 @@
         <p>A client needs a plumber. You remember meeting one at a networking breakfast last month, but the name escapes you. I built Remi to help you find that person and make the introduction.</p>
     </header>
     <div class="featured-build__body">
-        <x-product-visual product="remi" />
+        <x-breakfast-introduction />
         <div class="featured-build__summary">
             <h3>Share your card in seconds</h3>
             <p>Show a QR code or send a link. The other person can save your details without installing an app or creating an account.</p>

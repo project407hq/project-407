@@ -1,4 +1,5 @@
 <x-service-page
+    artwork="custom-software"
     title="Custom Software & Web Application Development | Project 407"
     description="Custom software development and help with AI-built apps. Work with Kevin Whelan on technical guidance, focused development, and launch support in MA, NH, and remotely."
     eyebrow="CUSTOM SOFTWARE DEVELOPMENT"
