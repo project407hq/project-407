@@ -9,17 +9,21 @@
     </div>
     <div class="studio-footer__links">
         <nav aria-label="Footer navigation">
-            <a href="{{ route('approach') }}">Approach</a>
-            <a href="{{ route('services') }}">Services</a>
-            <a href="{{ route('services.custom-software') }}">Custom software</a>
-            <a href="{{ route('services.native-mobile-apps') }}">Native mobile apps</a>
-            <a href="{{ $pricingUrl }}">Pricing</a>
-            <a href="{{ route('services.ai-app-help') }}">AI-built app help</a>
-            <a href="{{ route('services.automation-integrations') }}">Automation &amp; integrations</a>
-            <a href="{{ route('services.fractional-cto') }}">Fractional CTO</a>
-            <a href="{{ route('products.index') }}">Products</a>
-            <a href="{{ route('about') }}">About</a>
-            <a href="{{ $contactUrl }}">Contact</a>
+            <div>
+                <a href="{{ route('approach') }}">Approach</a>
+                <a href="{{ route('services.custom-software') }}">Custom software</a>
+                <a href="{{ $pricingUrl }}">Pricing</a>
+                <a href="{{ route('services.automation-integrations') }}">Automation &amp; integrations</a>
+                <a href="{{ route('products.index') }}">Products</a>
+                <a href="{{ $contactUrl }}">Contact</a>
+            </div>
+            <div>
+                <a href="{{ route('services') }}">Services</a>
+                <a href="{{ route('services.native-mobile-apps') }}">Native mobile apps</a>
+                <a href="{{ route('services.ai-app-help') }}">AI-built app help</a>
+                <a href="{{ route('services.fractional-cto') }}">Fractional CTO</a>
+                <a href="{{ route('about') }}">About</a>
+            </div>
         </nav>
         <a class="studio-footer__start" href="{{ $inquiryUrl }}">DISCUSS YOUR PROJECT <span>↗</span></a>
     </div>

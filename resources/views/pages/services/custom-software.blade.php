@@ -21,7 +21,7 @@
     :related-links="[
         ['title' => 'Native mobile apps for iOS and Android', 'url' => route('services.native-mobile-apps'), 'description' => 'Explore when a dedicated app makes sense for field teams and repeat customers.'],
         ['title' => 'Help with an AI-built app', 'url' => route('services.ai-app-help'), 'description' => 'Keep building your app and bring me in for guidance, code review, a specific fix, or launch support.'],
-        ['title' => 'Saydee: connected requests, quotes, and jobs', 'url' => route('products.saydee'), 'description' => 'Explore my own product, with sample screens showing review steps and connected customer, quote, and job records.'],
+        ['title' => 'Saydee: connected requests, quotes, and jobs', 'url' => route('products.saydee'), 'description' => 'See how Saydee carries the details from a customer request into a quote and an accepted job.'],
         ['title' => 'Business automation and API integrations', 'url' => route('services.automation-integrations'), 'description' => 'For a workflow that needs existing tools to communicate, start with the connection rather than a new application.'],
         ['title' => 'Fractional CTO and build-versus-buy advice', 'url' => route('services.fractional-cto'), 'description' => 'Get technical direction when you need to decide what to build, buy, or simplify before investing in implementation.'],
     ]"

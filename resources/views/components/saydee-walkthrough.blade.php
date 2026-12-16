@@ -7,7 +7,7 @@
     </header>
     <div @class(['featured-build__body', 'featured-build__body--text' => ! $showVisual])>
         @if ($showVisual)
-            <div><x-product-visual product="saydee" /><p class="featured-build__caption">Desktop and mobile web views with sample data.</p></div>
+            <x-product-visual product="saydee" />
         @endif
         <ol class="featured-build__steps">
             <li><span>01</span><div><h3>Prepare and review the request</h3><p>A voice note, pasted message, or screenshot can supply the starting details. The owner checks what Saydee prepares before saving.</p></div></li>

@@ -20,7 +20,7 @@
         ['title' => 'Test failures as well as successful runs', 'description' => 'Check duplicate events, unavailable services, changed records, and retries. Agree on who receives an exception notification and who maintains the integration when a vendor changes.'],
     ]"
     :related-links="[
-        ['title' => 'Maeve: invoice follow-up with human approval', 'url' => route('products.maeve'), 'description' => 'Explore my own early-access product for invoice follow-up, including sample screens, approval decisions, and changing payment or reply context.'],
+        ['title' => 'Maeve: invoice follow-up with human approval', 'url' => route('products.maeve'), 'description' => 'See how Maeve prepares reminders for review and pauses follow-up when a customer replies or pays.'],
         ['title' => 'Daysie: multiple accounts and calendar context', 'url' => route('products.daysie'), 'description' => 'See an independent product in development and the identity, privacy, and changing-availability questions behind connected accounts.'],
         ['title' => 'Custom software development', 'url' => route('services.custom-software'), 'description' => 'For workflows that need a new application as well as connected tools, start with the first useful release.'],
     ]"

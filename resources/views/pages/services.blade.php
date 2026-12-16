@@ -25,9 +25,14 @@
         </section>
 
         <section class="studio-section studio-section--dark">
-            <div class="studio-split">
-                <div><p class="studio-kicker">SEE THE WORK</p><h2 class="studio-heading">See how I put<br>software to work.</h2></div>
-                <div><p class="studio-lead">I built Saydee to prepare request details for review and keep quotes and jobs connected. See the screens and the decisions behind the build, then talk with me about your application.</p><a class="studio-advisory__link" href="{{ route('products.saydee') }}#saydee-walkthrough">SEE HOW I BUILT SAYDEE <span aria-hidden="true">↗</span></a></div>
+            <div class="featured-build__body">
+                <x-product-visual product="saydee" :linked="true" />
+                <div>
+                    <p class="studio-kicker">BUILT BY PROJECT 407 / SAYDEE</p>
+                    <h2 class="studio-heading">From a voice note to a job.</h2>
+                    <p class="studio-lead mt-6">A customer calls about a leak while you’re out on a job. Tell Saydee what you heard. Review the request, send a quote, and carry the details into the job when the customer accepts.</p>
+                    <a class="studio-advisory__link" href="{{ route('products.saydee') }}#saydee-walkthrough">SEE HOW I BUILT SAYDEE <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
         </section>
 

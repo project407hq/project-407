@@ -89,7 +89,7 @@ it('connects visitors to independently built products with honest availability',
         ->assertOk()
         ->assertSeeText('Google and Outlook')
         ->assertSeeText('review a prepared response before it goes out')
-        ->assertSeeText('SAMPLE DATA');
+        ->assertSeeText('Lunch with Sam');
 
     $this->get(route('products.maeve'))
         ->assertOk()
@@ -100,10 +100,10 @@ it('connects visitors to independently built products with honest availability',
         ->assertOk()
         ->assertSeeText('Waitlist open')
         ->assertSee('https://shareremi.com/#waitlist')
-        ->assertSeeText('PUBLIC CARD ON DESKTOP')
+        ->assertSeeText('Add to contacts')
         ->assertSeeText('without creating an account or installing the app')
-        ->assertSee(asset('images/work/remi/desktop.webp'))
-        ->assertSee(asset('images/work/remi/mobile.webp'));
+        ->assertSeeText('Jack Johnson')
+        ->assertSeeText('Contact saved');
 
     $this->get(route('products.saydee'))
         ->assertOk()
@@ -236,11 +236,11 @@ it('features the studio on the homepage and Remi on the native app page', functi
 
     expect($hero[1])->toContain('>407</span>')
         ->not->toContain(route('products.remi'))
-        ->not->toContain('images/work/remi/');
+        ->not->toContain('data-product-scene');
 
     $this->get(route('services.native-mobile-apps'))
         ->assertOk()
-        ->assertSee('images/work/remi/mobile.webp')
+        ->assertSee('data-product-scene="remi"', false)
         ->assertSeeText('Explore Remi');
 });
 
@@ -250,13 +250,25 @@ it('shows Remi as the featured example after the homepage services', function ()
         ->assertSeeInOrder([
             'What can we build together?',
             'Show me where work gets stuck. We’ll decide what’s worth building, and I’ll handle the development.',
-            'images/work/remi/desktop.webp',
-            'images/work/remi/mobile.webp',
+            'data-product-scene="remi"',
+            'Contact saved',
             route('products.remi').'#the-build',
             route('products.saydee'),
         ], false)
-        ->assertDontSee('images/work/saydee/');
+        ->assertDontSee('data-product-scene="saydee"', false);
 });
+
+it('shows replayable product stories without device captions', function (string $product) {
+    foreach (['products.index', 'products.'.$product] as $page) {
+        $this->get(route($page))
+            ->assertOk()
+            ->assertSee('data-product-scene="'.$product.'"', false)
+            ->assertSee('aria-label="Replay the '.ucfirst($product).' animation"', false)
+            ->assertDontSeeText('SAMPLE DATA')
+            ->assertDontSeeText('PUBLIC CARD ON DESKTOP')
+            ->assertDontSeeText('DESKTOP WEB PREVIEW');
+    }
+})->with(['remi', 'maeve', 'saydee', 'daysie']);
 
 it('keeps the homepage sales proof and service discovery links', function () {
     $this->get(route('home'))

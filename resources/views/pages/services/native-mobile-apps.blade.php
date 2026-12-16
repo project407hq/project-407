@@ -16,12 +16,10 @@
             <p>I’m Kevin Whelan. I build mobile apps for the moments your customers or crews reach for their phones, from sharing a contact to signing off on a job.</p>
 
             <x-slot:visual>
-                <a class="mobile-showcase" href="{{ route('products.remi') }}">
-                    <div class="ember-hero__orbit">
-                        <img src="{{ asset('images/work/remi/mobile.webp') }}" alt="Remi’s mobile contact list with sample meeting notes" width="390" height="844" fetchpriority="high">
-                    </div>
-                    <span>Explore Remi · Waitlist open <span aria-hidden="true">↗</span></span>
-                </a>
+                <div class="mobile-showcase">
+                    <x-product-visual product="remi" :linked="true" />
+                    <a href="{{ route('products.remi') }}">Explore Remi · Waitlist open <span aria-hidden="true">↗</span></a>
+                </div>
             </x-slot:visual>
         </x-project-hero>
 

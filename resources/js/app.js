@@ -13,7 +13,6 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
         '.studio-split > *',
         '.studio-products__intro > *',
         '.studio-products__grid > *',
-        '.studio-product-story__overview > .studio-product-visual',
         '.studio-proof > *',
         '.home-support > article',
         '.studio-trust > header > *',
@@ -25,7 +24,7 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
         '.studio-list > li',
         '.service-page-grid > *',
         '.project-start__options > *',
-        '.featured-build__body > *',
+        '.featured-build__body > :not(.studio-product-visual)',
         '.featured-build__steps > li',
         '.featured-build__decision > *',
         '.featured-build__actions, .featured-build__other',
@@ -129,4 +128,56 @@ if (window.matchMedia('(pointer: fine)').matches) {
             stage.style.setProperty('--signal-y', '0');
         });
     });
+}
+
+const productScenes = document.querySelectorAll('[data-product-scene]');
+
+if (productScenes.length && 'IntersectionObserver' in window) {
+    const playScene = (scene) => {
+        if (reducedMotion.matches) {
+            return;
+        }
+
+        if (scene.classList.replace('scene-waiting', 'scene-playing')) {
+            return;
+        }
+
+        // Restart every layer together, including those still in their delay.
+        scene.classList.remove('scene-playing');
+        void scene.offsetWidth;
+        scene.classList.add('scene-playing');
+    };
+
+    const sceneObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+            if (entry.intersectionRatio >= 0.35) {
+                observer.unobserve(entry.target);
+                playScene(entry.target);
+            }
+        }
+    }, { threshold: 0.35 });
+
+    const updateScenes = () => {
+        sceneObserver.disconnect();
+
+        for (const scene of productScenes) {
+            scene.classList.remove('scene-playing');
+            scene.classList.toggle('scene-waiting', ! reducedMotion.matches);
+            scene.querySelector('.scene-replay').hidden = reducedMotion.matches;
+
+            if (! reducedMotion.matches) {
+                sceneObserver.observe(scene);
+            }
+        }
+    };
+
+    for (const scene of productScenes) {
+        scene.querySelector('.scene-replay').addEventListener('click', () => {
+            sceneObserver.unobserve(scene);
+            playScene(scene);
+        });
+    }
+
+    reducedMotion.addEventListener('change', updateScenes);
+    updateScenes();
 }
