@@ -1,4 +1,4 @@
-@props(['inquiryService' => null])
+@props(['contactUrl', 'inquiryUrl', 'pricingUrl'])
 
 <header
     x-data="{ open: false, scrolled: window.scrollY > 16 }"
@@ -18,7 +18,13 @@
     </a>
 
     <div class="ember-nav__actions">
-        <a href="{{ route('contact', $inquiryService ? ['service' => $inquiryService] : []) }}#inquiry">DISCUSS YOUR PROJECT</a>
+        <nav aria-label="Quick links" x-show="!open">
+            <a href="{{ route('services') }}">Services</a>
+            <a href="{{ route('products.index') }}">Products</a>
+            <a href="{{ route('about') }}">About</a>
+            <a href="{{ $pricingUrl }}">Pricing</a>
+        </nav>
+        <a href="{{ $inquiryUrl }}" @click="open = false">Talk to Kevin</a>
         <button x-ref="menuTrigger" type="button" @click="open = ! open" :aria-expanded="open.toString()" aria-controls="main-menu" aria-label="Toggle navigation">
             <span></span><span></span>
         </button>
@@ -37,12 +43,14 @@
         x-transition:leave-end="opacity-0"
     >
         <nav aria-label="Main navigation">
-            <a x-ref="firstMenuLink" href="{{ route('approach') }}" @click="open = false"><span>01</span>Approach</a>
-            <a href="{{ route('services') }}" @click="open = false"><span>02</span>Services</a>
+            <a x-ref="firstMenuLink" href="{{ route('services') }}" @click="open = false"><span>01</span>Services</a>
+            <a href="{{ route('services.native-mobile-apps') }}" @click="open = false"><span>02</span>Mobile apps</a>
             <a href="{{ route('products.index') }}" @click="open = false"><span>03</span>Products</a>
             <a href="{{ route('about') }}" @click="open = false"><span>04</span>About</a>
-            <a href="{{ route('contact', $inquiryService ? ['service' => $inquiryService] : []) }}" @click="open = false"><span>05</span>Contact</a>
+            <a href="{{ route('approach') }}" @click="open = false"><span>05</span>Approach</a>
+            <a href="{{ $pricingUrl }}" @click="open = false"><span>06</span>Pricing</a>
+            <a href="{{ $contactUrl }}" @click="open = false"><span>07</span>Contact</a>
         </nav>
-        <p>Have a software idea or need technical leadership? Reach Kevin directly.</p>
+        <p><a href="tel:+19788779784">(978) 877-9784</a><br><a href="mailto:kevin@project-407.com">kevin@project-407.com</a></p>
     </div>
 </header>

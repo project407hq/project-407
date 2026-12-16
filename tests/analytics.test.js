@@ -97,3 +97,16 @@ test('a normal navigation click does not count as contact or a lead', () => {
 
     assert.deepEqual(recorded, []);
 });
+
+test('mobile app leads include only the service and form identifiers', () => {
+    const { target, recorded } = trackingHarness();
+
+    target.dispatchEvent(new CustomEvent('project-inquiry-submitted', {
+        detail: { service: 'mobile', email: 'private@example.com', message: 'Private content' },
+    }));
+
+    assert.deepEqual(recorded, [{
+        name: 'generate_lead',
+        parameters: { form_name: 'project_inquiry', service: 'mobile' },
+    }]);
+});

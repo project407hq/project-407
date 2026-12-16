@@ -16,6 +16,7 @@ it('renders every indexable marketing page with canonical metadata', function (s
     ['services', 'Custom Software Development & Integrations | Services'],
     ['services.fractional-cto', 'Fractional CTO & Engineering Leadership'],
     ['services.custom-software', 'Custom Software & Web Application Development'],
+    ['services.native-mobile-apps', 'Native Mobile App Development'],
     ['services.ai-app-help', 'Help With AI-Built Apps & Vibe Coding'],
     ['services.automation-integrations', 'Business Automation & Software Integrations'],
     ['approach', 'AI & Human Engineering Judgment'],
@@ -40,6 +41,7 @@ it('lists the service landing pages in the sitemap', function () {
         ->assertSee(route('products.remi'))
         ->assertDontSee(route('work.407-haul-away'))
         ->assertDontSee(route('services.business-websites'))
+        ->assertSee(route('services.native-mobile-apps'))
         ->assertSee(route('services.custom-software'))
         ->assertSee(route('services.ai-app-help'))
         ->assertSee(route('services.automation-integrations'));
@@ -163,7 +165,7 @@ it('allows production marketing pages to be indexed with a clean canonical URL',
         ->assertSee('index, follow')
         ->assertSee('href="'.route($routeName).'"', false)
         ->assertDontSee('utm_source');
-})->with(['services.fractional-cto', 'services.ai-app-help']);
+})->with(['services.fractional-cto', 'services.ai-app-help', 'services.native-mobile-apps']);
 
 it('describes service pages with connected service and breadcrumb structured data', function (string $routeName, string $serviceName) {
     $response = $this->get(route($routeName))->assertOk();
@@ -182,6 +184,7 @@ it('describes service pages with connected service and breadcrumb structured dat
         ->and($nodes['BreadcrumbList']['itemListElement'][2]['item'])->toBe(route($routeName));
 })->with([
     ['services.custom-software', 'Custom Software & Web Application Development'],
+    ['services.native-mobile-apps', 'Native Mobile App Development'],
     ['services.ai-app-help', 'Help With AI-Built Apps & Vibe Coding'],
     ['services.fractional-cto', 'Fractional CTO & Engineering Leadership'],
     ['services.automation-integrations', 'Business Automation & Software Integrations'],
@@ -221,10 +224,39 @@ it('keeps service-specific inquiry links and a clean contact canonical', functio
     expect($matches[1])->toBe(route('contact'));
 })->with([
     ['services.custom-software', 'software'],
+    ['services.native-mobile-apps', 'mobile'],
     ['services.ai-app-help', 'support'],
     ['services.automation-integrations', 'support'],
     ['services.fractional-cto', 'advisory'],
 ]);
+
+it('features the studio on the homepage and Remi on the native app page', function () {
+    $home = $this->get(route('home'))->assertOk();
+    preg_match('/<section class="ember-hero">(.*?)<\/section>/s', $home->getContent(), $hero);
+
+    expect($hero[1])->toContain('>407</span>')
+        ->not->toContain(route('products.remi'))
+        ->not->toContain('images/work/remi/');
+
+    $this->get(route('services.native-mobile-apps'))
+        ->assertOk()
+        ->assertSee('images/work/remi/mobile.webp')
+        ->assertSeeText('Explore Remi');
+});
+
+it('shows Remi as the featured example after the homepage services', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSeeInOrder([
+            'What can we build together?',
+            'Show me where work gets stuck. We’ll decide what’s worth building, and I’ll handle the development.',
+            'images/work/remi/desktop.webp',
+            'images/work/remi/mobile.webp',
+            route('products.remi').'#the-build',
+            route('products.saydee'),
+        ], false)
+        ->assertDontSee('images/work/saydee/');
+});
 
 it('keeps the homepage sales proof and service discovery links', function () {
     $this->get(route('home'))
@@ -234,6 +266,7 @@ it('keeps the homepage sales proof and service discovery links', function () {
         ->assertSeeText('roughly a 20% reduction in OpEx')
         ->assertSeeText('BUILT BY PROJECT 407')
         ->assertSeeText('Software should perform the work')
+        ->assertSee(route('services.native-mobile-apps'))
         ->assertSee(route('services.custom-software'))
         ->assertSee(route('services.automation-integrations'))
         ->assertSee(route('services.ai-app-help'))
@@ -241,3 +274,22 @@ it('keeps the homepage sales proof and service discovery links', function () {
         ->assertSee(route('approach'))
         ->assertSee(route('about'));
 });
+
+it('explains pricing before an inquiry without requiring a budget', function (string $routeName) {
+    $this->get(route($routeName))
+        ->assertOk()
+        ->assertSee('href="#pricing"', false)
+        ->assertSee('id="pricing"', false)
+        ->assertSeeText('FIXED PRICE')
+        ->assertSeeText('PHASED BUILD')
+        ->assertSeeText('PAID ASSESSMENT')
+        ->assertSeeText('payment schedule in writing')
+        ->assertDontSee('name="budget"', false);
+})->with(['home', 'services', 'services.native-mobile-apps', 'contact']);
+
+it('links to the native app service from the main content', function (string $routeName) {
+    $response = $this->get(route($routeName))->assertOk();
+    preg_match('/<main\b[^>]*>(.*?)<\/main>/s', $response->getContent(), $matches);
+
+    expect($matches[1])->toContain('href="'.route('services.native-mobile-apps').'"');
+})->with(['home', 'services', 'services.custom-software', 'products.remi']);

@@ -1,27 +1,19 @@
 <x-layout
     title="Custom Software Development & Integrations | Project 407"
-    description="Build an application, improve existing software, or connect your business systems. Work directly with Kevin Whelan in Massachusetts, New Hampshire, and remotely."
+    description="Kevin Whelan builds custom web apps, native iOS and Android apps, and integrations for businesses in Massachusetts, New Hampshire, and beyond."
 >
     <div class="ember-home">
-        <section class="ember-hero">
-            <div class="ember-hero__orbit" aria-hidden="true"></div>
-            <div class="ember-hero__monogram" aria-hidden="true">407</div>
+        <x-project-hero>
+            <p>Massachusetts · New Hampshire · Remote</p>
+            <h1>Custom software.<br><em>Less busywork.</em></h1>
+            <p>I’m Kevin Whelan. I build web apps, <a href="{{ route('services.native-mobile-apps') }}">native iOS and Android apps</a>, and integrations that take repeat data entry and follow-up off your team’s plate.</p>
+        </x-project-hero>
 
-            <div class="ember-hero__content">
-                <p>MASSACHUSETTS · NEW HAMPSHIRE · REMOTE</p>
-                <h1>Custom software<br>for the work your<br><em>business needs done.</em></h1>
-                <div class="ember-hero__summary">
-                    <p>I’m Kevin Whelan. I build web applications, improve existing software, and connect business systems to reduce manual work. You work directly with me, from deciding what to build through launch.</p>
-                    <a href="{{ route('contact') }}#inquiry">DISCUSS YOUR PROJECT <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
+        <x-project-starting-points heading="What can we build together?">
+            Show me where work gets stuck. We’ll decide what’s worth building, and I’ll handle the development.
+        </x-project-starting-points>
 
-            <div class="ember-hero__scroll" aria-hidden="true"><span></span> SCROLL</div>
-        </section>
-
-        <x-project-starting-points />
-
-        <x-saydee-walkthrough :compact="true" :show-other-products="true" />
+        <x-remi-walkthrough />
 
         <figure class="project-recommendation">
             <div><p class="studio-kicker">CORPORATE ENGINEERING EXPERIENCE</p><blockquote>“He contributed to platform initiatives that helped drive roughly a 20% reduction in OpEx, working across teams to improve how our services were built, deployed, and maintained.”</blockquote></div>
@@ -44,28 +36,18 @@
         </section>
 
         <section class="ember-founder ember-founder--compact">
-            <div class="ember-founder__signal" aria-label="A direct working relationship between your business and Kevin Whelan">
-                <header><span>DIRECT LINE / 01</span><span>NO HANDOFFS</span></header>
-                <div class="ember-founder__initials" aria-hidden="true"><span>K</span><span>W</span></div>
-                <div class="ember-founder__connection"><strong>YOUR BUSINESS</strong><i aria-hidden="true">↔</i><strong>KEVIN</strong></div>
-                <footer><span>ENGINEER</span><span>ADVISOR</span><span>PARTNER</span></footer>
+            <div class="relative min-h-80">
+                <img src="{{ asset('images/marketing/kevin-whelan-portrait-v2.webp') }}" class="absolute inset-0 size-full object-cover object-[center_35%]" alt="Kevin Whelan, founder of Project 407" width="1122" height="1402" loading="lazy" decoding="async">
             </div>
             <div class="ember-founder__story">
-                <p>CORPORATE EXPERIENCE · DIRECT COLLABORATION</p>
-                <h2>A hands-on builder.<br>A technology partner.</h2>
-                <p class="ember-founder__lead">You work with the person writing the code and making the technical decisions. My background includes production software, integrations, and cross-team platform work. I bring that experience to building your application and keeping it running after launch.</p>
-                <p class="ember-founder__note">Software should perform the work, not create another place for humans to work. I automate routine steps around the systems you already use, with people in control of approvals and exceptions. I use AI to move the build forward, then review permissions, integrations, failure paths, and release checks. <a href="{{ route('approach') }}">See how I work.</a></p>
-                <div class="ember-founder__facts"><span>LARAVEL · PHP · APIS</span><span>VUE · REACT · TYPESCRIPT</span><span>AWS · DEPLOYMENT · INTEGRATIONS</span></div>
+                <p>KEVIN WHELAN · FOUNDER &amp; ENGINEER</p>
+                <h2>Work directly with the person building it.</h2>
+                <p class="ember-founder__lead">From our first conversation through launch, I’ll help you decide what to build, show you working software along the way, and plan for what happens after launch.</p>
+                <p class="ember-founder__note">Software should perform the work. I start by looking at what your current tools could handle automatically and where you still need a person to decide. <a href="{{ route('approach') }}">See how I work.</a></p>
                 <a href="{{ route('about') }}">MEET KEVIN <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
         <x-project-start />
-
-        <section class="ember-cta">
-            <p>HAVE SOFTWARE THAT NEEDS TO GET BUILT OR IMPROVED?</p>
-            <h2>Tell me what you’re<br>trying to accomplish.</h2>
-            <a href="{{ route('contact') }}#inquiry">DISCUSS YOUR PROJECT <span aria-hidden="true">↗</span></a>
-        </section>
     </div>
 </x-layout>

@@ -19,6 +19,7 @@
         ['title' => 'Build, verify, and hand over', 'description' => 'Review working milestones, test the important behavior, and agree on deployment, access, recovery, and maintenance. Continued support is scoped separately or included explicitly.'],
     ]"
     :related-links="[
+        ['title' => 'Native mobile apps for iOS and Android', 'url' => route('services.native-mobile-apps'), 'description' => 'Explore when a dedicated app makes sense for field teams and repeat customers.'],
         ['title' => 'Help with an AI-built app', 'url' => route('services.ai-app-help'), 'description' => 'Keep building your app and bring me in for guidance, code review, a specific fix, or launch support.'],
         ['title' => 'Saydee: connected requests, quotes, and jobs', 'url' => route('products.saydee'), 'description' => 'Explore my own product, with sample screens showing review steps and connected customer, quote, and job records.'],
         ['title' => 'Business automation and API integrations', 'url' => route('services.automation-integrations'), 'description' => 'For a workflow that needs existing tools to communicate, start with the connection rather than a new application.'],

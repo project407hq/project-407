@@ -1,12 +1,33 @@
+@props(['heading' => 'What would you like to change?'])
+
 <section id="project-paths" class="ember-capabilities project-paths" aria-labelledby="project-paths-heading">
     <div>
-        <p>THREE WAYS TO START</p>
-        <h2 id="project-paths-heading">What would move<br>your business forward?</h2>
+        <p>PROJECT 407 SERVICES</p>
+        <h2 id="project-paths-heading">{{ $heading }}</h2>
+        @if ($slot->isNotEmpty())
+            <p class="ember-capabilities__intro">{{ $slot }}</p>
+        @endif
     </div>
     <ol>
-        <li><span>01</span><strong><a href="{{ route('services.custom-software') }}#build-an-application">Build an application</a></strong><p>Give customers a portal, replace a spreadsheet-based process, or launch the first version of your product. I help you decide what belongs in the first release and build it with you.</p></li>
-        <li><span>02</span><strong><a href="{{ route('services.custom-software') }}#improve-existing-software">Improve existing software</a></strong><p>Add a feature, resolve a recurring problem, or get an application ready for release. If you’re building with AI, I can also work alongside you with guidance or focused technical help.</p></li>
-        <li><span>03</span><strong><a href="{{ route('services.automation-integrations') }}">Connect your systems</a></strong><p>Stop copying information between tools and checking the same updates by hand. I build automation and API integrations around the systems you use, with a clear way to handle problems.</p></li>
+        <li>
+            <span>01</span>
+            <strong><a href="{{ route('services.custom-software') }}#build-an-application">Custom web applications</a></strong>
+            <p>Give customers a place to approve quotes, check progress, or request service without calling your office.</p>
+        </li>
+        <li>
+            <span>02</span>
+            <strong><a href="{{ route('services.native-mobile-apps') }}">Native mobile apps</a></strong>
+            <p>Give crews an iOS or Android app to capture photos and signatures on site, even when the signal drops.</p>
+        </li>
+        <li>
+            <span>03</span>
+            <strong><a href="{{ route('services.automation-integrations') }}">Automation &amp; integrations</a></strong>
+            <p>Turn a website inquiry into a customer record and a follow-up task in the tools your team already uses.</p>
+        </li>
+        <li>
+            <span>04</span>
+            <strong><a href="{{ route('services.custom-software') }}#improve-existing-software">Improve existing software</a></strong>
+            <p>Fix a recurring issue, add a missing feature, or get a stalled project ready for customers.</p>
+        </li>
     </ol>
-    <a href="{{ route('contact') }}#inquiry">DISCUSS YOUR PROJECT <span aria-hidden="true">↗</span></a>
 </section>

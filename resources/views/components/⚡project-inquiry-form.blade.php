@@ -3,12 +3,25 @@
 use App\Models\ProjectInquiry;
 use App\ProjectInquiryNotifier;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use function Illuminate\Support\defer;
 
 new class extends Component
 {
+    public const SERVICES = [
+        'not-sure' => 'Help figuring out the next step',
+        'software' => 'Custom software or application',
+        'mobile' => 'Native mobile app for iOS or Android',
+        'support' => 'Existing software or AI-built app help',
+        'advisory' => 'Fractional CTO or engineering leadership',
+        'website' => 'Website project',
+        'question' => 'General question',
+        'collaboration' => 'Business collaboration',
+        'employment' => 'Employment or leadership opportunity',
+    ];
+
     public string $name = '';
 
     public string $email = '';
@@ -31,7 +44,7 @@ new class extends Component
     {
         $service = request()->query('service');
 
-        if (is_string($service) && in_array($service, ['website', 'software', 'support', 'advisory', 'employment', 'collaboration', 'question', 'not-sure'], true)) {
+        if (is_string($service) && isset(self::SERVICES[$service])) {
             $this->service = $service;
         }
     }
@@ -45,7 +58,7 @@ new class extends Component
             'businessName' => ['nullable', 'string', 'max:150'],
             'service' => [
                 'required',
-                'in:website,software,support,advisory,employment,collaboration,question,not-sure',
+                Rule::in(array_keys(self::SERVICES)),
             ],
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'website' => ['nullable', 'max:0'],
@@ -95,6 +108,14 @@ new class extends Component
             throw $exception;
         }
 
+        $fingerprint = hash('sha256', serialize([$this->getId(), $validated]));
+
+        if (session('last_project_inquiry') === $fingerprint) {
+            $this->confirmReceipt();
+
+            return;
+        }
+
         try {
             $rateLimitKey = 'project-inquiry:'.request()->ip();
 
@@ -128,47 +149,37 @@ new class extends Component
             return;
         }
 
+        session()->put('last_project_inquiry', $fingerprint);
         defer(fn () => app(ProjectInquiryNotifier::class)->sendToDiscord($inquiry));
 
-        $this->reset([
-            'name',
-            'email',
-            'phone',
-            'businessName',
-            'service',
-            'message',
-            'website',
-            'showOptionalDetails',
-        ]);
-
-        $this->submitted = true;
-
+        $this->confirmReceipt();
         $this->dispatch('project-inquiry-submitted', service: $inquiry->service);
+    }
+
+    private function confirmReceipt(): void
+    {
+        $this->reset();
+        $this->submitted = true;
     }
 
     public function startAnotherInquiry(): void
     {
-        $this->reset([
-            'name',
-            'email',
-            'phone',
-            'businessName',
-            'service',
-            'message',
-            'website',
-            'showOptionalDetails',
-        ]);
-
-        $this->submitted = false;
+        session()->forget('last_project_inquiry');
+        $this->reset();
     }
 };
 ?>
 
 <div data-inquiry-form>
+    <div wire:ignore data-request-error hidden class="mb-6 rounded-xl border border-orange/30 bg-orange/10 p-5" role="alert" tabindex="-1">
+        <p data-request-error-message class="font-semibold text-ink"></p>
+        <p class="mt-3 text-sm leading-6">Contact Kevin at <a class="underline" href="mailto:kevin@project-407.com">kevin@project-407.com</a> or <a class="underline" href="tel:+19788779784">(978) 877-9784</a>.</p>
+        <button type="button" data-request-refresh hidden class="mt-3 cursor-pointer text-sm font-bold underline" @click="window.location.reload()">Reload after copying your message</button>
+    </div>
     @if ($submitted)
         <div
             class="rounded-panel border border-orange/20 bg-orange/10 p-7 sm:p-9"
-            role="status"
+            role="status" tabindex="-1"
         >
             <span class="flex h-14 w-14 items-center justify-center rounded-full bg-orange text-white">
                 <svg
@@ -205,13 +216,10 @@ new class extends Component
             </button>
         </div>
     @else
-        <form name="project_inquiry" wire:submit="submit" novalidate>
-            <div wire:ignore data-request-error hidden class="mb-6 rounded-xl border border-orange/30 bg-orange/10 p-5" role="alert" tabindex="-1">
-                <p data-request-error-message class="font-semibold text-ink"></p>
-                <p class="mt-3 text-sm leading-6">Contact Kevin at <a class="underline" href="mailto:kevin@project-407.com">kevin@project-407.com</a> or <a class="underline" href="tel:+19788779784">(978) 877-9784</a>.</p>
-                <a data-request-refresh hidden class="mt-3 inline-block text-sm font-bold underline" href="{{ route('contact') }}#inquiry">Copy your message, then reload the form</a>
-            </div>
+        <h2 class="studio-heading">Message Kevin</h2>
+        <p class="mt-3 mb-5 text-slate">A few sentences are enough. Please leave out passwords and sensitive customer details.</p>
 
+        <form name="project_inquiry" wire:submit="submit" novalidate>
             @if ($errors->any())
                 <div class="mb-6 rounded-xl border border-orange/30 bg-orange/10 p-5" role="alert" tabindex="-1" data-validation-summary>
                     <p class="font-bold text-ink">{{ $errors->has('form') ? 'Your message needs another way through.' : 'Please check the details below.' }}</p>
@@ -244,7 +252,7 @@ new class extends Component
                 >
             </div>
 
-            <div class="grid gap-6 sm:grid-cols-2">
+            <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
                 <div>
                     <label for="name" class="form-label">Your name <span class="text-orange-dark">*</span></label>
                     <input id="name" type="text" wire:model="name" class="form-control" required maxlength="100" autocomplete="name" placeholder="Your name"
@@ -259,15 +267,15 @@ new class extends Component
                 </div>
             </div>
 
-            <div class="mt-6">
+            <div class="mt-4 sm:mt-6">
                 <label for="message" class="form-label">Your message <span class="text-orange-dark">*</span></label>
-                <textarea id="message" wire:model="message" required maxlength="3000" class="form-control min-h-40 resize-y" placeholder="What would you like to build or improve? A few sentences, a relevant link, and any timing are enough."
+                <textarea id="message" wire:model="message" required maxlength="3000" class="form-control min-h-28 resize-y sm:min-h-40" placeholder="What would you like to build or improve?"
                     @error('message') aria-invalid="true" aria-describedby="message-error" @enderror></textarea>
                 <div class="mt-2 flex items-start justify-between gap-4">
                     @error('message')
                         <p id="message-error" class="text-sm font-semibold text-red-700">{{ $message }}</p>
                     @else
-                        <p class="text-sm text-slate">You don’t need a finished project brief.</p>
+                        <p class="text-sm text-slate">At least 10 characters.</p>
                     @enderror
                     <span class="text-xs text-slate" x-text="$wire.message.length + '/3000'">{{ mb_strlen($this->message) }}/3000</span>
                 </div>
@@ -275,7 +283,7 @@ new class extends Component
 
             <details class="inquiry-details" @toggle="$wire.showOptionalDetails = $el.open"
                 @if ($showOptionalDetails || $errors->hasAny(['phone', 'businessName', 'service'])) open @endif>
-                <summary>Add project details <span>(optional)</span></summary>
+                <summary>{{ $service === 'mobile' ? 'Mobile app details' : 'Add project details' }} <span>(optional)</span></summary>
                 <div class="grid gap-6 pt-5 sm:grid-cols-2">
                     <div>
                         <label for="phone" class="form-label">Phone number <span class="font-normal text-slate">(optional)</span></label>
@@ -293,26 +301,19 @@ new class extends Component
                         <label for="service" class="form-label">What brings you here? <span class="font-normal text-slate">(optional)</span></label>
                         <select id="service" wire:model="service" class="form-control"
                             @error('service') aria-invalid="true" aria-describedby="service-error" @enderror>
-                            <option value="not-sure">Help figuring out the next step</option>
-                            <option value="software">Custom software or application</option>
-                            <option value="support">Existing software or AI-built app help</option>
-                            <option value="advisory">Fractional CTO or engineering leadership</option>
-                            <option value="website">Website project</option>
-                            <option value="question">General question</option>
-                            <option value="collaboration">Business collaboration</option>
-                            <option value="employment">Employment or leadership opportunity</option>
+                            @foreach ($this::SERVICES as $key => $label)
+                                <option wire:key="service-{{ $key }}" value="{{ $key }}">{{ $label }}</option>
+                            @endforeach
                         </select>
                         @error('service') <p id="service-error" class="form-error">{{ $message }}</p> @enderror
                     </div>
                 </div>
             </details>
 
-            <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div class="mt-4 flex flex-wrap items-center gap-4 sm:mt-8">
                 <button
                     type="submit"
                     class="button-primary justify-center hover:cursor-pointer"
-                    wire:loading.attr="disabled"
-                    wire:target="submit"
                 >
                     <span wire:loading.remove wire:target="submit">
                         Send Message
@@ -341,7 +342,7 @@ new class extends Component
                 </button>
 
                 <p class="text-sm leading-6 text-slate">
-                    No pressure and no obligation.
+                    No obligation. <a class="underline" href="{{ route('privacy') }}" target="_blank" rel="noopener">Privacy policy<span class="sr-only"> (opens in a new tab)</span></a>
                 </p>
             </div>
         </form>
@@ -418,10 +419,14 @@ new class extends Component
         });
     });
 
+    $wire.interceptMessage('startAnotherInquiry', ({ onSuccess }) => {
+        onSuccess(({ onRender }) => onRender(() => $wire.$el.querySelector('#name')?.focus()));
+    });
+
     $wire.interceptMessage('submit', ({ onSuccess }) => {
         onSuccess(({ onRender }) => {
             onRender(() => {
-                const summary = $wire.$el.querySelector('[data-validation-summary]');
+                const summary = $wire.$el.querySelector('[data-validation-summary], [role="status"]');
 
                 if (summary) {
                     summary.focus({ preventScroll: true });

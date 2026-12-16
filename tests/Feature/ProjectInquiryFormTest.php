@@ -94,7 +94,7 @@ test('service page context is carried into the inquiry', function (string $servi
         ->assertDispatched('project-inquiry-submitted', service: $service);
 
     expect(ProjectInquiry::sole()->service)->toBe($service);
-})->with(['software', 'support', 'advisory']);
+})->with(['software', 'mobile', 'support', 'advisory']);
 
 test('unrecognized service context is ignored safely', function (mixed $service) {
     Livewire::withQueryParams(['service' => $service])->test('project-inquiry-form')
@@ -165,6 +165,7 @@ test('the contact form offers the current software and leadership inquiry paths'
     $this->get(route('contact'))
         ->assertSuccessful()
         ->assertSee('Custom software or application')
+        ->assertSee('Native mobile app for iOS or Android')
         ->assertSee('Fractional CTO or engineering leadership')
         ->assertSee('Existing software or AI-built app help')
         ->assertSee('Help figuring out the next step');
@@ -254,3 +255,31 @@ test('inquiry validation errors explain how to correct each field', function (st
     ['service', 'invalid', 'Please choose one of the available inquiry options.'],
     ['message', '', 'Please add a few sentences about what you would like help with.'],
 ]);
+
+test('a retry after a lost response confirms the saved inquiry only once', function () {
+    $form = Livewire::test('project-inquiry-form')
+        ->set('name', 'Morgan Lee')
+        ->set('email', 'morgan@example.com')
+        ->set('service', 'mobile')
+        ->set('message', 'Our field team needs to capture job photos.');
+
+    $beforeSubmit = $form->snapshot;
+    $form->call('submit')->assertDispatched('project-inquiry-submitted', service: 'mobile');
+
+    $form->snapshot = $beforeSubmit;
+    $form->call('submit')
+        ->assertSet('submitted', true)
+        ->assertSet('message', '')
+        ->assertNotDispatched('project-inquiry-submitted');
+
+    expect(ProjectInquiry::count())->toBe(1);
+
+    $form->call('startAnotherInquiry')
+        ->set('name', 'Morgan Lee')
+        ->set('email', 'morgan@example.com')
+        ->set('message', 'We also need to connect our calendar.')
+        ->call('submit')
+        ->assertDispatched('project-inquiry-submitted');
+
+    expect(ProjectInquiry::count())->toBe(2);
+});

@@ -1,4 +1,4 @@
-@props(['title', 'description', 'eyebrow', 'headline', 'accent', 'intro', 'problems', 'deliverables', 'outcomes', 'engagements' => [], 'stages' => [], 'relatedLinks' => [], 'faqs' => [], 'inquiryService' => 'software', 'fitHeading' => 'A good fit when the current experience is holding the business back.'])
+@props(['title', 'description', 'eyebrow', 'headline', 'accent', 'intro', 'problems', 'deliverables', 'outcomes', 'engagements' => [], 'stages' => [], 'relatedLinks' => [], 'faqs' => [], 'inquiryService' => 'software', 'fitHeading' => 'Is this the right fit?'])
 
 <x-layout
     :title="$title"
@@ -32,7 +32,7 @@
 
         <section class="studio-section studio-section--muted">
             <div class="studio-split">
-                <div><p class="studio-kicker">WHAT THE ENGAGEMENT CAN INCLUDE</p><h2 class="studio-heading">A focused scope around the result you need.</h2></div>
+                <div><p class="studio-kicker">SERVICES</p><h2 class="studio-heading">Where I can help.</h2></div>
                 <div class="service-page-grid">@foreach($deliverables as $deliverable)<article><span>＋</span><h3>{{ $deliverable[0] }}</h3><p>{{ $deliverable[1] }}</p></article>@endforeach</div>
             </div>
         </section>
@@ -40,10 +40,10 @@
         @if ($engagements !== [])
             <section class="studio-section service-examples" aria-labelledby="examples-heading">
                 <div class="studio-split">
-                    <div><p class="studio-kicker">POSSIBLE STARTING POINTS</p><h2 id="examples-heading" class="studio-heading">What an engagement can look like.</h2><p class="service-examples__note">These are examples of scope we can discuss. The right starting point depends on your systems, priorities, and budget.</p></div>
+                    <div><p class="studio-kicker">POSSIBLE STARTING POINTS</p><h2 id="examples-heading" class="studio-heading">What you’ll get.</h2><p class="service-examples__note">We can start with one of these examples and adjust it to your budget and priorities.</p></div>
                     <div class="service-page-grid">
                         @foreach ($engagements as $engagement)
-                            <article @if (isset($engagement['id'])) id="{{ $engagement['id'] }}" @endif><h3>{{ $engagement['title'] }}</h3><p>{{ $engagement['description'] }}</p><p><strong>You receive:</strong> {{ $engagement['deliverable'] }}</p></article>
+                            <article @if (isset($engagement['id'])) id="{{ $engagement['id'] }}" @endif><h3>{{ $engagement['title'] }}</h3><p>{{ $engagement['description'] }}</p><p><strong>What I deliver</strong><br> {{ $engagement['deliverable'] }}</p></article>
                         @endforeach
                     </div>
                 </div>
@@ -56,9 +56,9 @@
         </section>
 
         @if ($stages !== [])
-            <section class="studio-section studio-section--muted">
+            <section id="pricing" class="studio-section studio-section--muted">
                 <div class="studio-split">
-                    <div><p class="studio-kicker">SCOPE, DELIVERY &amp; INVESTMENT</p><h2 class="studio-heading">Agree on the work before it starts.</h2><p class="service-examples__note">Based in Dunstable, Massachusetts. Serving Massachusetts, New Hampshire, and businesses remotely across the United States.</p></div>
+                    <div><p class="studio-kicker">PRICING &amp; DELIVERY</p><h2 class="studio-heading">How pricing works.</h2><p class="service-examples__note">Before you commit, you’ll have the scope, price, and payment schedule in writing. If a paid assessment is needed first, we agree on its fee separately.</p></div>
                     <ol class="studio-list">
                         @foreach ($stages as $stage)
                             <li><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><strong>{{ $stage['title'] }}</strong><p>{{ $stage['description'] }}</p></li>
@@ -71,7 +71,7 @@
         @if ($relatedLinks !== [])
             <section class="studio-section service-related" aria-labelledby="related-heading">
                 <div class="studio-split">
-                    <div><p class="studio-kicker">SEE THE THINKING IN PRACTICE</p><h2 id="related-heading" class="studio-heading">Explore the work and related services.</h2></div>
+                    <div><p class="studio-kicker">RELATED WORK</p><h2 id="related-heading" class="studio-heading">Explore more.</h2></div>
                     <div class="studio-product-story__context">
                         @foreach ($relatedLinks as $relatedLink)
                             <article><h3><a href="{{ $relatedLink['url'] }}">{{ $relatedLink['title'] }} <span aria-hidden="true">↗</span></a></h3><p>{{ $relatedLink['description'] }}</p></article>
@@ -84,11 +84,14 @@
         @if ($faqs !== [])
             <section class="studio-section"><div class="studio-split">
                 <div><p class="studio-kicker">COMMON QUESTIONS</p><h2 class="studio-heading">Before we start.</h2></div>
-                <ol class="studio-list">
-                    @foreach ($faqs as $index => $faq)
-                        <li><span>0{{ $index + 1 }}</span><strong>{{ $faq[0] }}</strong><p>{{ $faq[1] }}</p></li>
+                <div class="service-questions">
+                    @foreach ($faqs as $faq)
+                        <details>
+                            <summary>{{ $faq[0] }}</summary>
+                            <p>{{ $faq[1] }}</p>
+                        </details>
                     @endforeach
-                </ol>
+                </div>
             </div></section>
         @endif
 

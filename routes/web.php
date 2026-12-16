@@ -16,6 +16,9 @@ Route::view('/services/fractional-cto', 'pages.services.fractional-cto')
 Route::view('/services/custom-software', 'pages.services.custom-software')
     ->name('services.custom-software');
 
+Route::view('/services/native-mobile-apps', 'pages.services.native-mobile-apps')
+    ->name('services.native-mobile-apps');
+
 Route::view('/services/ai-app-help', 'pages.services.ai-app-help')
     ->name('services.ai-app-help');
 
@@ -52,6 +55,7 @@ Route::get('/sitemap.xml', function () {
         route('home'),
         route('services'),
         route('services.custom-software'),
+        route('services.native-mobile-apps'),
         route('services.ai-app-help'),
         route('services.automation-integrations'),
         route('services.fractional-cto'),

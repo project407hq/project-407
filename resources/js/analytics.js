@@ -18,7 +18,7 @@ export function registerAnalyticsTracking(eventTarget, trackEvent) {
 
     eventTarget.addEventListener('project-inquiry-submitted', (event) => {
         const services = new Set([
-            'website', 'software', 'support', 'advisory',
+            'website', 'software', 'mobile', 'support', 'advisory',
             'employment', 'collaboration', 'question', 'not-sure',
         ]);
 

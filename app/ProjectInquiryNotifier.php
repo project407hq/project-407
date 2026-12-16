@@ -18,6 +18,7 @@ class ProjectInquiryNotifier
         $service = match ($inquiry->service) {
             'website' => 'Website',
             'software' => 'Custom software',
+            'mobile' => 'Native mobile app for iOS or Android',
             'support' => 'Existing software, AI prototype, or integration support',
             'advisory' => 'Fractional CTO or engineering leadership',
             'employment' => 'Employment or leadership opportunity',

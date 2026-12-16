@@ -1,9 +1,9 @@
-<x-layout title="Custom Software Development & Integrations | Services | Project 407" description="Build an application, improve existing software, or connect your systems. Work directly with Kevin Whelan on a software project or a technical decision.">
+<x-layout title="Custom Software Development & Integrations | Services | Project 407" description="Explore web apps, native mobile apps, integrations, and project pricing. Work directly with Kevin Whelan on a software project or a technical decision.">
     <div class="studio-page">
         <section class="studio-intro">
-            <div class="studio-intro__line"><span>APPLICATIONS · EXISTING SOFTWARE · INTEGRATIONS</span><span>WORK DIRECTLY WITH KEVIN</span></div>
-            <h1>Start with your<br><em>software project.</em></h1>
-            <div class="studio-intro__foot"><a href="#project-paths">FIND YOUR STARTING POINT ↓</a><p>Launch a web application, improve software you already have, or connect tools your team uses every day. I help you decide what to build first and carry it through to launch. If you need help making the decision, we can start there.</p></div>
+            <div class="studio-intro__line"><span>WEB · MOBILE · AUTOMATION</span><span>WORK DIRECTLY WITH KEVIN</span></div>
+            <h1>What can I<br><em>build for you?</em></h1>
+            <div class="studio-intro__foot"><a href="#project-paths">FIND YOUR STARTING POINT ↓</a><p>From a customer portal to a native mobile app, I’ll help you choose what’s worth building and what your existing tools can already handle.</p></div>
         </section>
 
         <x-project-starting-points />

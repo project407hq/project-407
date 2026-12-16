@@ -9,14 +9,17 @@
 
 @php
     $canonicalUrl = url()->current();
+    $contactUrl = request()->routeIs('contact') ? '#inquiry' : route('contact', $inquiryService ? ['service' => $inquiryService] : []);
+    $inquiryUrl = request()->routeIs('contact') ? '#inquiry' : $contactUrl.'#inquiry';
+    $pricingUrl = request()->routeIs('home', 'services', 'services.*', 'contact') ? '#pricing' : route('services').'#pricing';
     $socialImageUrl = asset('project407-social-v2.png');
     $shouldIndex = app()->environment('production') && $index;
     $siteUrl = rtrim(config('app.url'), '/');
     $structuredData = [
         '@context' => 'https://schema.org',
         '@graph' => [
-            ['@type' => 'WebSite', '@id' => $siteUrl.'/#website', 'url' => $siteUrl, 'name' => 'Project 407', 'description' => 'Custom software development, application improvements, and integrations for growing businesses.', 'publisher' => ['@id' => $siteUrl.'/#business']],
-            ['@type' => 'Organization', '@id' => $siteUrl.'/#business', 'name' => 'Project 407', 'url' => $siteUrl, 'logo' => asset('project407-favicon-512.png'), 'image' => $socialImageUrl, 'email' => 'kevin@project-407.com', 'telephone' => '+1-978-877-9784', 'description' => 'Independent custom software development, fractional CTO leadership, and engineering advisory from Kevin Whelan.', 'founder' => ['@id' => $siteUrl.'/#kevin-whelan'], 'areaServed' => [['@type' => 'State', 'name' => 'Massachusetts'], ['@type' => 'State', 'name' => 'New Hampshire'], ['@type' => 'Country', 'name' => 'United States']], 'sameAs' => ['https://www.linkedin.com/company/project407/'], 'knowsAbout' => ['Fractional CTO', 'Engineering Leadership', 'Technical Advisory', 'Custom Software Development', 'Web Application Development', 'Internal Tool Development', 'Business Automation', 'API and Software Integrations']],
+            ['@type' => 'WebSite', '@id' => $siteUrl.'/#website', 'url' => $siteUrl, 'name' => 'Project 407', 'description' => 'Custom web apps, native mobile apps, and integrations for growing businesses.', 'publisher' => ['@id' => $siteUrl.'/#business']],
+            ['@type' => 'Organization', '@id' => $siteUrl.'/#business', 'name' => 'Project 407', 'url' => $siteUrl, 'logo' => asset('project407-favicon-512.png'), 'image' => $socialImageUrl, 'email' => 'kevin@project-407.com', 'telephone' => '+1-978-877-9784', 'description' => 'Custom web and native mobile apps, integrations, and fractional CTO leadership from Kevin Whelan.', 'founder' => ['@id' => $siteUrl.'/#kevin-whelan'], 'areaServed' => [['@type' => 'State', 'name' => 'Massachusetts'], ['@type' => 'State', 'name' => 'New Hampshire'], ['@type' => 'Country', 'name' => 'United States']], 'sameAs' => ['https://www.linkedin.com/company/project407/'], 'knowsAbout' => ['Fractional CTO', 'Engineering Leadership', 'Technical Advisory', 'Custom Software Development', 'Web Application Development', 'Native Mobile App Development', 'Internal Tool Development', 'Business Automation', 'API and Software Integrations']],
             ['@type' => 'Person', '@id' => $siteUrl.'/#kevin-whelan', 'name' => 'Kevin Whelan', 'url' => $siteUrl.'/about', 'sameAs' => ['https://www.linkedin.com/in/kpwhelan'], 'jobTitle' => 'Software Engineer & Technology Leader', 'knowsAbout' => ['Laravel', 'PHP', 'Vue', 'React', 'TypeScript', 'AWS', 'API development', 'Custom software development', 'Website development']],
         ],
     ];
@@ -147,19 +150,21 @@
             </script>
         @endif
 
+        @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         @livewireStyles
     </head>
 
     <body>
-        <x-navigation :inquiry-service="$inquiryService" />
+        <a class="skip-content" href="#main">Skip to content</a>
+        <x-navigation :contact-url="$contactUrl" :inquiry-url="$inquiryUrl" :pricing-url="$pricingUrl" />
 
-        <main>
+        <main id="main" tabindex="-1">
             {{ $slot }}
         </main>
 
-        <x-footer :inquiry-service="$inquiryService" />
+        <x-footer :contact-url="$contactUrl" :inquiry-url="$inquiryUrl" :pricing-url="$pricingUrl" />
 
         @livewireScripts
     </body>

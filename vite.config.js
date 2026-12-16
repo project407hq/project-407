@@ -10,12 +10,18 @@ export default defineConfig({
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
-                    weights: [400, 500, 600, 700, 800],
+                    weights: [400, 500, 600, 700],
+                    preload: false,
+                    optimizedFallbacks: false,
                 }),
                 bunny('Space Grotesk', {
+                    preload: false,
+                    optimizedFallbacks: false,
                     weights: [400, 500, 600, 700],
                 }),
                 bunny('IBM Plex Mono', {
+                    preload: false,
+                    optimizedFallbacks: false,
                     weights: [400, 500, 600],
                 }),
             ],
