@@ -3,7 +3,7 @@
     name="Daysie"
     title="Daysie: Email & Calendar Coordination"
     status="In development"
-    summary="A little less to think about. Daysie brings your Google and Outlook inboxes and calendars together and helps with the replies, meetings, and follow-ups that need you."
+    summary="I’m building Daysie to coordinate meetings and replies across Google and Outlook accounts. The first beta will focus on Google."
     problem="One person can work across business, consulting, and personal accounts. Checking availability, choosing the correct identity, and keeping each context private makes even a simple meeting request more involved."
     solution="See your day across accounts, catch up on what needs a reply, and review a prepared response before it goes out. Daysie helps with meeting requests and follow-ups while keeping work, personal, and business accounts distinct. You can see which account is acting and decide what happens next."
     :considerations="[

@@ -31,7 +31,7 @@
     ]"
     :related-links="[
         ['title' => 'The engineering judgment behind AI-assisted development', 'url' => route('approach'), 'description' => 'See how I use AI alongside code review, practical testing, and responsibility for software after launch.'],
-        ['title' => 'Saydee: customer requests, quotes, and jobs', 'url' => route('products.saydee'), 'description' => 'See how Saydee turns a voice note into a request the owner can check before sending a quote.'],
+        ['title' => 'Saydee’s CRM preview', 'url' => route('products.saydee'), 'description' => 'See how a customer’s request and your promise stay separate so you can check the details before confirming.'],
         ['title' => 'Custom software development', 'url' => route('services.custom-software'), 'description' => 'If the next step is a larger build, define the application or release around what your users need to accomplish.'],
     ]"
     :faqs="[

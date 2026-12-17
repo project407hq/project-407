@@ -4,7 +4,7 @@
     $name = ucfirst($product);
     $description = match ($product) {
         'remi' => 'One phone shares Jack Johnson’s Remi card by QR code. A second phone scans it and saves his contact details.',
-        'saydee' => 'Saydee turns a voice note about a leaking faucet into a job request for the owner to review.',
+        'saydee' => 'Saydee CRM preview. A voice note contains Morgan’s request for Friday and your promise to check tomorrow. Both are ready for your review.',
         'daysie' => 'Daysie brings a work call and a personal lunch together in one schedule, keeping each calendar distinct.',
         'maeve' => 'Maeve prepares a reminder about an outstanding invoice for $1,850 and leaves it ready for review.',
     };
@@ -59,8 +59,10 @@
 
                 @case('saydee')
                     <div class="scene__light"></div>
-                    <div class="scene__device scene__dashboard">
-                        <img src="{{ asset('images/work/saydee/desktop.webp') }}" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                    <div class="scene__notes">
+                        <img src="{{ asset('images/marketing/saydee-logo-light.svg') }}" alt="" loading="lazy">
+                        <small>CRM preview</small>
+                        <p>Morgan asked for <b>Friday.</b><br>I said I’d <b>check tomorrow.</b></p>
                     </div>
                     <div class="scene__story">
                         <div class="scene__voice">
@@ -73,9 +75,9 @@
                             0:04
                         </div>
                         <div class="scene__request">
-                            <small>Morgan Lee</small>
-                            <strong>Leaking kitchen faucet</strong>
-                            <span><i></i>Ready to review</span>
+                            <small>Morgan Lee <span><i></i>Ready to review</span></small>
+                            <div>Requested date <strong>Friday</strong></div>
+                            <div>Your promise <strong>Check tomorrow</strong></div>
                         </div>
                     </div>
                     @break

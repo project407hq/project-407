@@ -1,3 +1,4 @@
+import { setupWorkCost } from './work-cost';
 import { registerAnalyticsTracking } from './analytics';
 
 registerAnalyticsTracking(document, (eventName, parameters) => {
@@ -5,6 +6,11 @@ registerAnalyticsTracking(document, (eventName, parameters) => {
         window.gtag('event', eventName, parameters);
     }
 });
+
+const workCost = document.querySelector('#work-cost');
+if (workCost) {
+    setupWorkCost(workCost);
+}
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -14,7 +20,7 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
         '.studio-products__intro > *',
         '.studio-products__grid > *',
         '.studio-proof > *',
-        '.home-support > article',
+        '.project-steps li',
         '.studio-trust > header > *',
         '.studio-trust__grid > *',
         '.studio-trust > a',

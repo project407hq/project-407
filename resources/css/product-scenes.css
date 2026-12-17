@@ -68,27 +68,24 @@
     background: linear-gradient(150deg,#fff3, transparent 55%);
 }
 .scene__light::after { inset: 34% -8%; transform: rotate(-29deg); }
-.scene__device {
+.scene__notes {
     position: absolute;
-    background: linear-gradient(112deg, #20212a, #abaebc 8%, #32313b 14%, #212129 68%, #c1c5ce 87%, #33343b);
-    padding: .85cqw;
-    box-shadow: inset .18cqw .22cqw .25cqw #fffd, inset -.15cqw -.2cqw .3cqw #0b1020,
-        -.5cqw .5cqw 0 #2b2b35, -1cqw 1cqw 1.6cqw #1009272b, -2cqw 5cqw 7cqw -2cqw #12063594;
+    top: 7cqw;
+    left: 12%;
+    width: 81%;
+    padding: 4cqw 5cqw 17cqw;
+    border-radius: 3cqw;
+    transform: rotate(3deg);
+    background: linear-gradient(130deg, #173b5b, #09192e);
+    box-shadow: var(--scene-shadow);
+    color: #fff8ed;
 }
-.scene__device img { width: 100%; height: auto; border: .55cqw solid #10121c; border-radius: inherit; }
-.scene__dashboard {
-    width: 87%;
-    top: 8cqw;
-    left: 24%;
-    border-radius: 2.4cqw;
-    transform: perspective(150cqw) rotateY(-14deg) rotateZ(6deg);
-}
-.scene__dashboard img { border-radius: 1.65cqw; }
+.scene__notes img { width: 25cqw; }
+.scene__notes small { position: absolute; right: 5cqw; top: 6cqw; font-size: 2.8cqw; }
+.scene__notes p { margin-top: 3cqw; font-size: 4.6cqw; line-height: 1.22; letter-spacing: -.04em; }
+.scene__notes b { color: #ffb36f; font-weight: 600; }
 .scene__story { position: absolute; inset: 0; }
 .scene__story > div { position: absolute; box-shadow: var(--scene-shadow); }
-.scene__story strong, .scene__story small { display: block; }
-.scene__story strong { font-size: 3.7cqw; font-weight: 700; letter-spacing: -.045em; }
-.scene__story small { font-size: 2.5cqw; font-weight: 500; letter-spacing: -.01em; }
 .scene__voice {
     display: flex;
     align-items: center;
@@ -98,17 +95,19 @@
     border: .15cqw solid #ffffff54;
 }
 .studio-product-visual--saydee .scene__light::before { transform: rotate(40deg); }
-.scene__voice { top: 20cqw; left: 5%; background: #fb762b; color: #331608; font-variant-numeric: tabular-nums; transform: rotate(-5deg); }
+.scene__voice { top: 33cqw; left: 5%; background: #fb762b; color: #331608; font-variant-numeric: tabular-nums; transform: rotate(-5deg); }
 .scene__voice div { display: flex; align-items: center; gap: .62cqw; height: 6cqw; }
 .scene__voice i { background: white; width: .62cqw; border-radius: 1cqw; }
-.scene__request { top: 36cqw; left: 10%; background: #fffaf5; border-radius: 3cqw; padding: 3.4cqw; transform: rotate(2deg); }
-.scene__request small { color: #645750; }
-.scene__request strong { margin: .65cqw 0 2cqw; }
-.scene__request span { display: flex; align-items: center; gap: 1.2cqw; color: #913d10; font-size: 2.6cqw; font-weight: 650; }
+.scene__request { top: 44cqw; left: 16%; width: 70%; background: #fffaf5; border-radius: 3cqw; padding: 3cqw 4cqw; transform: rotate(-2deg); }
+.scene__request small, .scene__request > div { display: flex; align-items: center; justify-content: space-between; }
+.scene__request small { font-size: 3.5cqw; font-weight: 700; padding-bottom: 1.9cqw; border-bottom: 1px solid #182a4326; }
+.scene__request > div { margin-top: 1.65cqw; font-size: 3.3cqw; color: #495166; }
+.scene__request strong { color: #102a43; font-size: 3.65cqw; letter-spacing: -.035em; }
+.scene__request span { display: flex; align-items: center; gap: 1.2cqw; color: #913d10; font-size: 2.8cqw; font-weight: 650; }
 .scene__request i { width: 1.35cqw; aspect-ratio: 1; background: #fa7624; border-radius: 50%; }
 /* The resting layout is also the complete, motion-free illustration. */
 @media (prefers-reduced-motion: no-preference) {
-    :is(.scene-playing, .scene-waiting) .scene__device { animation: scene-arrive 1.35s var(--scene-ease) backwards; }
+    :is(.scene-playing, .scene-waiting) .scene__notes { animation: scene-arrive 1.35s var(--scene-ease) backwards; }
     :is(.scene-playing, .scene-waiting) .scene__light { animation: scene-drift 4.5s var(--scene-ease) backwards; }
     :is(.scene-playing, .scene-waiting) .scene__story > * { animation: scene-rise .85s var(--scene-ease) .65s backwards; }
     :is(.scene-playing, .scene-waiting) .scene__voice i { animation: scene-sound .48s ease-in-out 1s 4; }

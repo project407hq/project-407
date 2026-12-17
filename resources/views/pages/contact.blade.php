@@ -5,7 +5,7 @@
                 <div>
                     <p class="studio-kicker">KEVIN WHELAN · PROJECT 407</p>
                     <h1 class="studio-heading">Tell me about your project.</h1>
-                    <p class="studio-lead mt-6">What’s taking up your team’s time? What would you like to build? I’ll reply personally.</p>
+                    <p class="studio-lead mt-6">What’s taking up your team’s time? What would you like to build? I’ll reply personally within one business day.</p>
                     <div class="studio-contact-lines">
                         <a href="tel:+19788779784"><span>Call</span><strong>(978) 877-9784 ↗</strong></a>
                         <a href="mailto:kevin@project-407.com"><span>Email</span><strong>kevin@project-407.com ↗</strong></a>
@@ -13,6 +13,10 @@
                     </div>
                 </div>
                 <div id="inquiry" class="studio-form__panel">
+                    <div class="quick-contact">
+                        <a href="tel:+19788779784">Call Kevin <span aria-hidden="true">↗</span></a>
+                        <a href="mailto:kevin@project-407.com">Email Kevin <span aria-hidden="true">↗</span></a>
+                    </div>
                     <noscript>Please <a class="underline" href="mailto:kevin@project-407.com">email Kevin</a> or <a class="underline" href="tel:+19788779784">call (978) 877-9784</a>. This form needs JavaScript.</noscript>
                     <livewire:project-inquiry-form />
                 </div>

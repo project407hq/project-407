@@ -110,3 +110,23 @@ test('mobile app leads include only the service and form identifiers', () => {
         parameters: { form_name: 'project_inquiry', service: 'mobile' },
     }]);
 });
+
+test('calculator and interest events omit values, URLs and free text', () => {
+    const { target, recorded } = trackingHarness();
+    const form = {};
+    for (const type of ['input', 'input', 'work-cost-adjusted', 'click', 'click']) {
+        const event = new CustomEvent(type, { detail: { amount: 35000, name: 'Private' } });
+        const hash = recorded.length === 2 ? '#pricing' : '#inquiry';
+        Object.defineProperty(event, 'target', { value: {
+            closest: () => type === 'input' ? form : { getAttribute: () => '/?private=text' + hash },
+        } });
+        target.dispatchEvent(event);
+    }
+
+    assert.deepEqual(recorded, [
+        { name: 'inquiry_start', parameters: { form_name: 'project_inquiry' } },
+        { name: 'calculator_engaged', parameters: {} },
+        { name: 'pricing_click', parameters: {} },
+        { name: 'inquiry_click', parameters: {} },
+    ]);
+});

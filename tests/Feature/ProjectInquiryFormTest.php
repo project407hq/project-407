@@ -283,3 +283,33 @@ test('a retry after a lost response confirms the saved inquiry only once', funct
 
     expect(ProjectInquiry::count())->toBe(2);
 });
+
+test('the BNI link carries through the visit and outcomes stay private', function () {
+    $this->get(route('bni'))->assertRedirect(route('home', [
+        'utm_source' => 'bni', 'utm_medium' => 'referral', 'utm_campaign' => 'chapter-introductions',
+    ]));
+    $this->get(route('home', ['utm_source' => 'bni']))->assertSessionHas('bni_referral', true);
+    $this->get(route('services.native-mobile-apps'))->assertOk();
+    $this->get(route('contact'))->assertSeeText('within one business day');
+
+    Livewire::test('project-inquiry-form')
+        ->set('name', 'Morgan Lee')
+        ->set('email', 'morgan@example.com')
+        ->set('message', 'I need a quoting tool.')
+        ->call('submit')
+        ->assertHasNoErrors()
+        ->assertSee('within one business day');
+
+    $inquiry = ProjectInquiry::sole();
+    expect($inquiry->referral_source)->toBe('bni')
+        ->and($inquiry->outcome)->toBeNull();
+
+    $this->artisan("inquiries:mark {$inquiry->id} invalid")->assertFailed();
+    $this->artisan("inquiries:mark {$inquiry->id} qualified")->assertSuccessful();
+    expect($inquiry->refresh()->outcome)->toBe('qualified');
+    $this->artisan("inquiries:mark {$inquiry->id} won")->assertSuccessful();
+    $this->artisan('inquiries:report')
+        ->expectsTable(['Source', 'Total', 'Unreviewed', 'Qualified (open)', 'Won', 'Declined'], [['BNI link', 1, 0, 0, 1, 0]])
+        ->assertSuccessful();
+    $this->get(route('home', ['utm_source' => 'elsewhere']))->assertSessionHas('bni_referral', false);
+});

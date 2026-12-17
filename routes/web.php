@@ -2,7 +2,21 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'pages.home')->name('home');
+Route::get('/bni', function () {
+    return to_route('home', [
+        'utm_source' => 'bni',
+        'utm_medium' => 'referral',
+        'utm_campaign' => 'chapter-introductions',
+    ]);
+})->name('bni');
+
+Route::get('/', function () {
+    if (request()->has('utm_source')) {
+        session()->put('bni_referral', request()->query('utm_source') === 'bni');
+    }
+
+    return view('pages.home');
+})->name('home');
 
 Route::view('/services', 'pages.services')
     ->name('services');

@@ -61,7 +61,7 @@
         @if ($stages !== [])
             <section id="pricing" class="studio-section studio-section--muted">
                 <div class="studio-split">
-                    <div><p class="studio-kicker">PRICING &amp; DELIVERY</p><h2 class="studio-heading">How pricing works.</h2><p class="service-examples__note">Before you commit, you’ll have the scope, price, and payment schedule in writing. If a paid assessment is needed first, we agree on its fee separately.</p></div>
+                    <div><p class="studio-kicker">PRICING &amp; DELIVERY</p><h2 class="studio-heading">How project pricing works.</h2><p class="service-examples__note">Before you commit, you’ll have the scope, price, and payment schedule in writing. If a paid assessment is needed first, we agree on its fee separately.</p></div>
                     <ol class="studio-list">
                         @foreach ($stages as $stage)
                             <li><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><strong>{{ $stage['title'] }}</strong><p>{{ $stage['description'] }}</p></li>

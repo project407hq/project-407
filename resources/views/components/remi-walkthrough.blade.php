@@ -5,15 +5,15 @@
             <h2 id="remi-walkthrough-heading">From a handshake to a referral.</h2>
             <span class="studio-product__status">Waitlist open</span>
         </div>
-        <p>A client needs a plumber. You remember meeting one at a networking breakfast last month, but the name escapes you. I built Remi to help you find that person and make the introduction.</p>
+        <p>You met a plumber at breakfast last month. Now a client needs one, and you can’t remember the name. That’s why I built Remi.</p>
     </header>
     <div class="featured-build__body">
         <x-breakfast-introduction />
         <div class="featured-build__summary">
             <h3>Share your card in seconds</h3>
-            <p>Show a QR code or send a link. The other person can save your details without installing an app or creating an account.</p>
+            <p>A QR code or link lets someone save your details without an app or account.</p>
             <h3>Find someone by what you remember</h3>
-            <p>Save a private note about your conversation. Later, ask Remi, “Who was the plumber I met at breakfast?”</p>
+            <p>Save a private note. Later, ask Remi, “Who was the plumber I met at breakfast?”</p>
             <h3>Make an introduction with permission</h3>
             <p>Remi asks both people before sharing contact details. Your notes stay private.</p>
         </div>
@@ -25,7 +25,7 @@
     <div class="featured-build__other">
         <p>More products I’m building</p>
         <nav aria-label="More product builds">
-            <a href="{{ route('products.saydee') }}">Saydee · Available on web ↗</a>
+            <a href="{{ route('products.saydee') }}">Saydee · Available on web · CRM in development ↗</a>
             <a href="{{ route('products.daysie') }}">Daysie · In development ↗</a>
             <a href="{{ route('products.maeve') }}">Maeve · Early access ↗</a>
             <a href="{{ route('products.index') }}">All products ↗</a>

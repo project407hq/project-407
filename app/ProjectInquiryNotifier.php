@@ -69,7 +69,7 @@ class ProjectInquiryNotifier
                                 ],
                             ],
                             'footer' => [
-                                'text' => 'Project 407 website',
+                                'text' => 'Project 407 website · Inquiry #'.$inquiry->getKey().($inquiry->referral_source === 'bni' ? ' · BNI link' : ''),
                             ],
                             'timestamp' => now()->toIso8601String(),
                         ],

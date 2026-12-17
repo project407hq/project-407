@@ -21,7 +21,7 @@ it('renders every indexable marketing page with canonical metadata', function (s
     ['services.automation-integrations', 'Business Automation & Software Integrations'],
     ['approach', 'AI & Human Engineering Judgment'],
     ['products.index', 'Products Built by Project 407'],
-    ['products.saydee', 'Saydee: Customer Requests, Quotes & Jobs'],
+    ['products.saydee', 'Saydee — The New Way of Doing CRM'],
     ['products.daysie', 'Daysie: Email & Calendar Coordination'],
     ['products.maeve', 'Maeve: Invoice Reminders & Follow-Up'],
     ['products.remi', 'Remi: Contact Cards, Notes & Introductions'],
@@ -108,6 +108,12 @@ it('connects visitors to independently built products with honest availability',
     $this->get(route('products.saydee'))
         ->assertOk()
         ->assertSee('class="featured-build__steps"', false)
+        ->assertSeeText('They asked for Friday. You promised to check tomorrow.')
+        ->assertSeeText('The CRM features above are still in development.')
+        ->assertSeeText('The current web app is available for requests, quotes, and jobs.')
+        ->assertSeeTextInOrder(['CRM preview', 'Morgan asked for', 'Requested date', 'Friday', 'Your promise', 'Check tomorrow'])
+        ->assertDontSeeText('Leaking kitchen faucet')
+        ->assertDontSeeText('I built Saydee for service businesses')
         ->assertSeeText('Demo AI, email, and accounting actions are simulated or disabled.')
         ->assertSee('https://getsaydee.com');
 });
@@ -132,12 +138,25 @@ it('connects the project entry points to their existing service sections', funct
         ->assertSee('id="saydee-walkthrough"', false);
 });
 
-it('uses an existing social preview asset for the current positioning', function () {
-    $this->get(route('home'))
-        ->assertSuccessful()
-        ->assertSee(asset('project407-social-v2.png'));
+it('shares an existing branded preview for each service and the home page', function (string $routeName) {
+    $filename = 'images/marketing/share-'.str($routeName)->after('services.').'.png';
 
-    expect(is_file(public_path('project407-social-v2.png')))->toBeTrue();
+    $this->get(route($routeName))
+        ->assertSuccessful()
+        ->assertSee('property="og:image" content="'.asset($filename).'"', false)
+        ->assertSee('name="twitter:image" content="'.asset($filename).'"', false);
+
+    expect(getimagesize(public_path($filename)))->toMatchArray([1200, 630]);
+})->with(['home', 'services', 'services.native-mobile-apps', 'services.custom-software',
+    'services.fractional-cto', 'services.ai-app-help', 'services.automation-integrations']);
+
+it('introduces Kevin early and distinguishes costs, examples and engineering experience', function () {
+    $this->get(route('home'))->assertSuccessful()->assertSeeTextInOrder([
+        'What can we build together?', 'Work directly with the person building it.',
+        'What is busywork costing your business?', '$21,875', '625 hours', 'EXAMPLE · A HOME SERVICE BUSINESS',
+        'CORPORATE ENGINEERING EXPERIENCE', 'From a handshake to a referral.',
+        'How we’ll work together.', 'How project pricing works.', 'You don’t need to have it all figured out.',
+    ]);
 });
 
 it('serves crawler guidance through Laravel without a static file overriding it', function () {
@@ -260,7 +279,7 @@ it('shows Remi as the featured example after the homepage services', function ()
         ->assertDontSee('data-product-scene="saydee"', false);
 });
 
-it('reserves each product animation for its own page', function (string $product) {
+it('reserves each product animation for its own page', function (string $product, string $example) {
     $page = $this->get(route('products.'.$product))
         ->assertOk()
         ->assertSee('data-product-scene="'.$product.'"', false)
@@ -271,11 +290,21 @@ it('reserves each product animation for its own page', function (string $product
 
     expect(substr_count($page->getContent(), 'data-product-scene='))->toBe(1);
 
-    $this->get(route('products.index'))
+    $gallery = $this->get(route('products.index'))
         ->assertOk()
         ->assertSee('data-cover="'.$product.'"', false)
-        ->assertSee(route('products.'.$product).'#'.$product.'-demo', false);
-})->with(['remi', 'maeve', 'saydee', 'daysie']);
+        ->assertSee(route('products.'.$product).'#'.$product.'-demo', false)
+        ->assertSee('aria-label="Watch the '.ucfirst($product).' animation"', false);
+
+    $gallery->assertSeeText($example)
+        ->assertDontSee('images/marketing/cover-', false)
+        ->assertDontSee('data-product-scene=', false);
+})->with([
+    ['remi', 'Plumber I met at breakfast'],
+    ['maeve', 'Reminder for review'],
+    ['saydee', 'They asked for Friday.'],
+    ['daysie', 'Free on both calendars'],
+]);
 
 it('uses dedicated artwork outside the product detail pages', function (string $routeName, string $artwork) {
     $this->get(route($routeName))

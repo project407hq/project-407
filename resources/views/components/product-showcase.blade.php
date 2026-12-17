@@ -1,19 +1,12 @@
 <section id="products" class="studio-products" aria-labelledby="products-heading">
-    <header class="studio-products__intro">
-        <div>
-            <p class="studio-kicker">BUILT BY PROJECT 407</p>
-            <h2 id="products-heading">Products I’m building.<br>Work you can explore.</h2>
-        </div>
-        <p>Saydee, Daysie, Maeve, and Remi are my own products at different stages of development. See how each one handles a familiar task, from scheduling a meeting to following up on an invoice.</p>
-    </header>
-
+    <h2 class="sr-only" id="products-heading">Explore the products</h2>
     <div class="studio-products__grid">
         <article class="studio-product">
             <x-product-cover product="saydee" />
-            <div class="studio-product__meta"><span>01 / CUSTOMER FOLLOW-THROUGH</span><span class="studio-product__status">Available on web</span></div>
+            <div class="studio-product__meta"><span>01 / CUSTOMER RELATIONSHIPS</span><span class="studio-product__status">CRM in development</span></div>
             <h3>Saydee</h3>
-            <p>Capture a request, review the details, and keep the next step moving. Add quotes and connected jobs when the work needs them.</p>
-            <p class="studio-product__craft">Customer requests · Quotes · Follow-through</p>
+            <p>The new way of doing CRM. Keep track of what a customer asked for, what each of you promised, and whose turn it is to follow up.</p>
+            <p class="studio-product__craft">People · Conversations · Commitments</p>
             <a class="studio-product__link" href="{{ route('products.saydee') }}">EXPLORE SAYDEE <span aria-hidden="true">↗</span></a>
         </article>
 
@@ -21,8 +14,8 @@
             <x-product-cover product="daysie" />
             <div class="studio-product__meta"><span>02 / EMAIL &amp; CALENDAR</span><span class="studio-product__status">In development</span></div>
             <h3>Daysie</h3>
-            <p>A little less to think about. Bring your Google and Outlook inboxes and calendars together, with help for the replies, meetings, and follow-ups that need you.</p>
-            <p class="studio-product__craft">Google &amp; Outlook · Replies · Meeting coordination</p>
+            <p>A client asks when you’re free. Daysie checks your calendars and drafts a reply from the right account, keeping your personal plans private.</p>
+            <p class="studio-product__craft">Email · Calendar · Meeting coordination</p>
             <a class="studio-product__link" href="{{ route('products.daysie') }}">EXPLORE DAYSIE <span aria-hidden="true">↗</span></a>
         </article>
 

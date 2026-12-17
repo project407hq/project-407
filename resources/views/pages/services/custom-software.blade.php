@@ -3,9 +3,9 @@
     title="Custom Software & Web Application Development | Project 407"
     description="Custom software development and help with AI-built apps. Work with Kevin Whelan on technical guidance, focused development, and launch support in MA, NH, and remotely."
     eyebrow="CUSTOM SOFTWARE DEVELOPMENT"
-    headline="Custom software development for"
-    accent="your business."
-    intro="I build web applications, customer portals, and internal tools around the work your business needs done. Bring an idea or software you already have. We’ll agree on the next useful step, from technical guidance to development and launch."
+    headline="Custom software for"
+    accent="the way you work."
+    intro="Give customers a place to approve quotes and check progress. Give your team one reliable job record instead of a trail of emails and spreadsheets."
     :problems="[['Your process lives across too many places.', 'Spreadsheets, inboxes, notes, and disconnected tools make the current state difficult to see.'], ['Commercial software does not fit the workflow.', 'Your team works around the platform instead of the platform supporting the work.'], ['A useful product idea needs to become real.', 'You need one experienced partner to help shape, design, build, and launch the first useful version.']]"
     :deliverables="[['Workflow discovery and product definition', 'I work through who needs the software, what they need to accomplish, and what belongs in the first release.'], ['Dashboards and internal tools', 'Tools that handle routine work automatically, with clear controls for setup, review, and exceptions.'], ['Customer portals and web applications', 'Secure, responsive experiences for customers, partners, or team members.'], ['Guidance and technical help for AI-built apps', 'Work through a blocker, review existing code, build a specific feature, or prepare for launch while you continue developing the app.']]"
     :outcomes="[['One source of truth', 'The team can see the information and status that matter without searching across tools.'], ['Less manual work', 'Repetitive steps and unnecessary re-entry are removed from the workflow.'], ['A foundation for your product', 'A focused application your customers can use, with a maintainable path for the next stage.']]"
@@ -22,7 +22,7 @@
     :related-links="[
         ['title' => 'Native mobile apps for iOS and Android', 'url' => route('services.native-mobile-apps'), 'description' => 'Explore when a dedicated app makes sense for field teams and repeat customers.'],
         ['title' => 'Help with an AI-built app', 'url' => route('services.ai-app-help'), 'description' => 'Keep building your app and bring me in for guidance, code review, a specific fix, or launch support.'],
-        ['title' => 'Saydee: connected requests, quotes, and jobs', 'url' => route('products.saydee'), 'description' => 'See how Saydee carries the details from a customer request into a quote and an accepted job.'],
+        ['title' => 'Saydee’s new approach to CRM', 'url' => route('products.saydee'), 'description' => 'See how I’m connecting conversations to the promises people make and the follow-ups they owe.'],
         ['title' => 'Business automation and API integrations', 'url' => route('services.automation-integrations'), 'description' => 'For a workflow that needs existing tools to communicate, start with the connection rather than a new application.'],
         ['title' => 'Fractional CTO and build-versus-buy advice', 'url' => route('services.fractional-cto'), 'description' => 'Get technical direction when you need to decide what to build, buy, or simplify before investing in implementation.'],
     ]"

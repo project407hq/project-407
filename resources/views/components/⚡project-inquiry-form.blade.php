@@ -136,6 +136,7 @@ new class extends Component
                 'business_name' => $validated['businessName'] ?: null,
                 'service' => $validated['service'],
                 'message' => $validated['message'],
+                'referral_source' => session('bni_referral') === true ? 'bni' : null,
             ]);
         } catch (Throwable $exception) {
             report($exception);
@@ -203,8 +204,7 @@ new class extends Component
             </h2>
 
             <p class="mt-3 max-w-xl leading-7 text-slate">
-                Thanks for reaching out. Kevin will review your message and
-                follow up using the email address you provided.
+                Thanks for reaching out. I’ll reply personally by email within one business day.
             </p>
 
             <button
@@ -217,7 +217,7 @@ new class extends Component
         </div>
     @else
         <h2 class="studio-heading">Message Kevin</h2>
-        <p class="mt-3 mb-5 text-slate">A few sentences are enough. Please leave out passwords and sensitive customer details.</p>
+        <p class="mt-3 mb-5 text-slate">I’ll reply personally within one business day. Please leave out passwords and sensitive details.</p>
 
         <form name="project_inquiry" wire:submit="submit" novalidate>
             @if ($errors->any())

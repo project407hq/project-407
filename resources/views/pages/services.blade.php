@@ -29,10 +29,10 @@
             <div class="featured-build__body">
                 <x-service-call />
                 <div>
-                    <p class="studio-kicker">BUILT BY PROJECT 407 / SAYDEE</p>
+                    <p class="studio-kicker">BUILT BY PROJECT 407 / SAYDEE WEB APP</p>
                     <h2 class="studio-heading">From a voice note to a job.</h2>
                     <p class="studio-lead mt-6">A customer calls about a leak while you’re out on a job. Tell Saydee what you heard. Review the request, send a quote, and carry the details into the job when the customer accepts.</p>
-                    <a class="studio-advisory__link" href="{{ route('products.saydee') }}#saydee-walkthrough">SEE HOW I BUILT SAYDEE <span aria-hidden="true">↗</span></a>
+                    <a class="studio-advisory__link" href="{{ route('products.saydee') }}#saydee-walkthrough">EXPLORE SAYDEE’S CRM PREVIEW <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>

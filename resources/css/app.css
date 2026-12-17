@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './product-scenes.css';
 @import './page-art.css';
+@import './business.css';
 
 @source '../views/**/*.blade.php';
 @source '../../app/Livewire/**/*.php';
@@ -822,18 +823,12 @@ body:has(.p407-home) > header .button-primary {
 .inquiry-details summary { min-height:2.75rem; align-content:center; cursor:pointer; font-weight:700; }
 .inquiry-details summary span { color:#605f5a; font-weight:400; }
 .inquiry-details summary::marker { color:#b9232a; }
-.home-support { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(3rem,7vw,7rem); }
-.home-support > article { display:flex; flex-direction:column; align-items:flex-start; }
-.home-support .studio-heading { max-width:17ch; font-size:clamp(2.25rem,3.5vw,3.5rem); }
-.home-support .studio-lead { margin-block:1.5rem; font-size:1.15rem; }
-.home-support .studio-advisory__link { margin-top:auto; }
 .ember-founder--compact { min-height:0; }
 .ember-founder--compact .ember-founder__story { padding:4rem clamp(2rem,5vw,5rem); }
 .ember-founder--compact .ember-founder__story h2 { font-size:clamp(2.5rem,4vw,4.5rem); }
 .ember-founder__note { margin-top:1.5rem; color:#605f5a; line-height:1.75; }
 .ember-founder__note a { color:inherit; text-underline-offset:.2em; }
 @media (max-width:800px) {
-    .home-support { grid-template-columns:1fr; }
     .ember-founder--compact .ember-founder__story { padding:4rem 1.25rem; }
 }
 .studio-contact-lines { margin-top:3rem; }
@@ -1338,13 +1333,12 @@ body:has(.ember-home) { background: #1b1b1a; }
 .featured-build__other a { color: inherit; text-underline-offset: .2em; }
 .project-start { --studio-red: #b9232a; background: #e5e2dc; color: #1b1b1a; }
 .project-start .studio-heading { max-width: 15ch; }
-.project-start__options article { padding: 2rem 0; border-top: 1px solid rgba(27,27,26,.25); }
+.project-start__options article { padding: 1.4rem 0; border-top: 1px solid rgba(27,27,26,.25); }
 .project-start__options article > span { color: #b9232a; font-size: .7rem; font-weight: 700; letter-spacing: .1em; line-height: 1.4; }
 .project-start__options h3 { margin-top: 1rem; font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.5rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
-.project-start__options p { margin-top: 1rem; color: #605f5a; line-height: 1.75; }
+.project-start__options p { margin-top: .6rem; color: #53524d; line-height: 1.55; }
 .project-start__options > .studio-product__link { margin-top: 2rem; color: #1b1b1a; }
 .studio-advisory__link { margin-top: 2rem; }
-.ember-home .studio-advisory .studio-lead { color: rgba(243,241,236,.7); }
 #build-an-application, #improve-existing-software, #ai-app-support, #saydee-walkthrough, #remi-walkthrough, #the-build { scroll-margin-top: 7.5rem; }
 
 .studio-product-story__intro { min-height: 72svh; }

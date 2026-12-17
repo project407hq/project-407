@@ -12,7 +12,17 @@
     $contactUrl = request()->routeIs('contact') ? '#inquiry' : route('contact', $inquiryService ? ['service' => $inquiryService] : []);
     $inquiryUrl = request()->routeIs('contact') ? '#inquiry' : $contactUrl.'#inquiry';
     $pricingUrl = request()->routeIs('home', 'services', 'services.*', 'contact') ? '#pricing' : route('services').'#pricing';
-    $socialImageUrl = asset('project407-social-v2.png');
+    $shareCard = match (request()->route()?->getName()) {
+        'services' => 'services',
+        'services.custom-software' => 'custom-software',
+        'services.native-mobile-apps' => 'native-mobile-apps',
+        'services.automation-integrations' => 'automation-integrations',
+        'services.ai-app-help' => 'ai-app-help',
+        'services.fractional-cto' => 'fractional-cto',
+        default => 'home',
+    };
+    $socialImageUrl = asset("images/marketing/share-{$shareCard}.png");
+    $socialImageAlt = $shareCard === 'home' ? 'Project 407. Custom software. Less busywork.' : $title;
     $shouldIndex = app()->environment('production') && $index;
     $siteUrl = rtrim(config('app.url'), '/');
     $structuredData = [
@@ -121,13 +131,14 @@
         <meta property="og:image:height" content="630">
         <meta
             property="og:image:alt"
-            content="Project 407 — custom software and fractional CTO leadership"
+            content="{{ $socialImageAlt }}"
         >
 
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="{{ $title }}">
         <meta name="twitter:description" content="{{ $description }}">
         <meta name="twitter:image" content="{{ $socialImageUrl }}">
+        <meta name="twitter:image:alt" content="{{ $socialImageAlt }}">
 
         <link rel="icon" href="/favicon.ico">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">

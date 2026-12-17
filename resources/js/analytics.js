@@ -1,4 +1,26 @@
 export function registerAnalyticsTracking(eventTarget, trackEvent) {
+    const started = new WeakSet();
+    eventTarget.addEventListener('input', (event) => {
+        const form = event.target.closest?.('form[name="project_inquiry"]');
+        if (form && !started.has(form) && event.target.id !== 'website') {
+            started.add(form);
+            trackEvent('inquiry_start', { form_name: 'project_inquiry' });
+        }
+    });
+
+    eventTarget.addEventListener('work-cost-adjusted', () => trackEvent('calculator_engaged', {}));
+
+    const pricing = eventTarget.querySelector?.('#pricing');
+    if (pricing && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                observer.disconnect();
+                trackEvent('pricing_view', {});
+            }
+        }, { rootMargin: '0px 0px -20% 0px' });
+        observer.observe(pricing);
+    }
+
     eventTarget.addEventListener('project-inquiry-attempted', () => {
         trackEvent('inquiry_submit_attempt', { form_name: 'project_inquiry' });
     });
@@ -39,7 +61,11 @@ export function registerAnalyticsTracking(eventTarget, trackEvent) {
             ? 'phone'
             : destination?.startsWith('mailto:') ? 'email' : null;
 
-        if (contactMethod) {
+        if (destination?.endsWith('#inquiry')) {
+            trackEvent('inquiry_click', {});
+        } else if (destination?.endsWith('#pricing')) {
+            trackEvent('pricing_click', {});
+        } else if (contactMethod) {
             trackEvent('contact_click', { contact_method: contactMethod });
         }
     });

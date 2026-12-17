@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 360" role="img" aria-labelledby="title desc">
+  <title id="title">Saydee light logo</title>
+  <desc id="desc">Saydee logo for use on dark backgrounds.</desc>
+  <g transform="translate(20 20) scale(.625)">
+    <rect width="512" height="512" rx="112" fill="#FFF8ED"/>
+    <path d="M348 142c-25-25-58-38-94-38-73 0-132 47-132 110 0 58 42 91 117 105l34-70c-52-9-66-19-66-38 0-18 18-31 46-31 19 0 36 7 50 20 12 11 31 10 42-2l5-6c13-14 12-36-2-50Z" fill="#102A43"/>
+    <path d="M164 370c25 25 58 38 94 38 73 0 132-47 132-110 0-58-42-91-117-105l-34 70c52 9 66 19 66 38 0 18-18 31-46 31-19 0-36-7-50-20-12-11-31-10-42 2l-5 6c-13 14-12 36 2 50Z" fill="#F97316"/>
+  </g>
+  <text x="388" y="246" fill="#FFF8ED" font-family="Instrument Sans, Inter, Arial, sans-serif" font-size="190" font-weight="700" letter-spacing="-8">Saydee</text>
+</svg>
