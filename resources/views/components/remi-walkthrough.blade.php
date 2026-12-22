@@ -3,7 +3,7 @@
         <div>
             <p class="studio-kicker">BUILT BY PROJECT 407 / REMI</p>
             <h2 id="remi-walkthrough-heading">From a handshake to a referral.</h2>
-            <span class="studio-product__status">Waitlist open</span>
+            <span class="studio-product__status">Available on iPhone and Android</span>
         </div>
         <p>You met a plumber at breakfast last month. Now a client needs one, and you can’t remember the name. That’s why I built Remi.</p>
     </header>
@@ -16,6 +16,7 @@
             <p>Save a private note. Later, ask Remi, “Who was the plumber I met at breakfast?”</p>
             <h3>Make an introduction with permission</h3>
             <p>Remi asks both people before sharing contact details. Your notes stay private.</p>
+            <x-remi-store-badges class="mt-6" />
         </div>
     </div>
     <div class="featured-build__actions">

@@ -30,10 +30,10 @@
 
         <article class="studio-product">
             <x-product-cover product="remi" />
-            <div class="studio-product__meta"><span>04 / PEOPLE &amp; CONNECTIONS</span><span class="studio-product__status">Waitlist open</span></div>
+            <div class="studio-product__meta"><span>04 / PEOPLE &amp; CONNECTIONS</span><span class="studio-product__status">Available on iPhone and Android</span></div>
             <h3>Remi</h3>
-            <p>Meet someone once. Find them when it matters. Keep a current card, private memories, and a path to introductions that both people approve.</p>
-            <p class="studio-product__craft">Shared cards · Private memories · Thoughtful introductions</p>
+            <p>Meet someone once. Find them when it matters. Share your digital business card, save private notes, and make introductions with both people’s permission.</p>
+            <x-remi-store-badges class="my-6" />
             <a class="studio-product__link" href="{{ route('products.remi') }}">EXPLORE REMI <span aria-hidden="true">↗</span></a>
         </article>
     </div>

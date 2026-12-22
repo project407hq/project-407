@@ -98,8 +98,7 @@ it('connects visitors to independently built products with honest availability',
 
     $this->get(route('products.remi'))
         ->assertOk()
-        ->assertSeeText('Waitlist open')
-        ->assertSee('https://shareremi.com/#waitlist')
+        ->assertSeeText('Download Remi for iPhone or Android.')
         ->assertSeeText('Add to contacts')
         ->assertSeeText('without creating an account or installing the app')
         ->assertSeeText('Jack Johnson')
@@ -117,6 +116,22 @@ it('connects visitors to independently built products with honest availability',
         ->assertSeeText('Demo AI, email, and accounting actions are simulated or disabled.')
         ->assertSee('https://getsaydee.com');
 });
+
+it('links directly to both Remi stores wherever the app is featured', function (string $routeName) {
+    $this->get(route($routeName))
+        ->assertOk()
+        ->assertSeeText('Available on iPhone and Android')
+        ->assertSeeInOrder([
+            'href="https://apps.apple.com/us/app/id6844016184"',
+            'images/marketing/app-store.svg',
+            'alt="Download Remi for iPhone on the App Store"',
+            'href="https://play.google.com/store/apps/details?id=com.project407.remi"',
+            'images/marketing/google-play.png',
+            'alt="Get Remi for Android on Google Play"',
+        ], false)
+        ->assertDontSee('Waitlist')
+        ->assertDontSee('waitlist');
+})->with(['home', 'products.index', 'products.remi']);
 
 it('connects the project entry points to their existing service sections', function () {
     foreach (['home', 'services'] as $routeName) {

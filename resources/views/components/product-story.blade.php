@@ -13,7 +13,13 @@
         <section class="studio-intro studio-product-story__intro">
             <div class="studio-intro__line"><span>BUILT BY PROJECT 407 / {{ strtoupper($name) }}</span><span>{{ strtoupper($status) }}</span></div>
             <h1>{{ $name }}<br><em>By Kevin.</em></h1>
-            <div class="studio-intro__foot"><a href="#the-build">EXPLORE THE BUILD ↓</a><p>{{ $summary }}</p></div>
+            <div class="studio-intro__foot">
+                <div class="grid gap-3">
+                    {{ $downloads ?? '' }}
+                    <a href="#the-build">EXPLORE THE BUILD ↓</a>
+                </div>
+                <p>{{ $summary }}</p>
+            </div>
         </section>
 
         <section id="the-build" class="studio-section studio-product-story__overview">
@@ -49,6 +55,7 @@
                     <p>If you’ve already started building with AI, I can <a href="{{ route('services.ai-app-help') }}">help you finish and launch your AI-built app</a> while you keep working on it yourself.</p>
                     <div class="studio-product-story__availability">
                         <span class="studio-product__status">{{ $status }}</span><p>{{ $availability }}</p>
+                        {{ $downloads ?? '' }}
                         @if ($productUrl)
                             <a class="studio-product__link" href="{{ $productUrl }}">VISIT {{ strtoupper($name) }} <span aria-hidden="true">↗</span></a>
                         @endif

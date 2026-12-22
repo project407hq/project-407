@@ -1348,6 +1348,14 @@ body:has(.ember-home) { background: #1b1b1a; }
 .studio-product-story__overview > .studio-product-visual { max-width: 64rem; margin: 4rem auto 0; }
 .studio-product-story__availability { display: grid; gap: 1rem; padding-top: 2rem; border-top: 1px solid rgba(27,27,26,.25); }
 .studio-product-story__availability .studio-product__link { margin-top: .5rem; }
+.store-badges a { display: grid; grid-template: 100% / 100%; place-items: center; height: 2.75rem; aspect-ratio: 3; overflow: hidden; padding: 0; border: 0; border-radius: .5rem; }
+.store-badges img { height: 100%; width: auto; max-width: none; }
+/* The Google Play artwork includes transparent margins around the 564 × 168 badge. */
+.store-badges .store-badges__play { aspect-ratio: 564 / 168; }
+.store-badges__play img { height: 148.81%; }
+@media (min-width: 801px) {
+    .studio-intro__foot:has(.store-badges) { grid-template-columns: minmax(19rem, 1fr) minmax(0, 32rem); }
+}
 .studio-product-story__back { display: inline-flex; min-height: 2.75rem; align-items: center; justify-self: start; color: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
 
 .service-examples__note { max-width: 32rem; margin-top: 2rem; color: #605f5a; line-height: 1.75; }
